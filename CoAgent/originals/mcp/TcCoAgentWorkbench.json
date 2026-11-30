@@ -1,0 +1,9 @@
+{
+  "name": "TcCoAgentWorkbench",
+  "command": "node",
+  "args": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\TcCoAgentWorkbench\\package\\mcp-workbench.js",
+  "detect": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\TcCoAgentWorkbench\\package\\mcp-workbench.js",
+  "status": "verified-by-test",
+  "note": "Fallback if the vendor mcp.json is missing. Tool calls need TwinCAT XAE running with a project open.",
+  "source": "vendor mcp.json (sysman-mcp)"
+}

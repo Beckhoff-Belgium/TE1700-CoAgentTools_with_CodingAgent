@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "TcTestClientMCPServer": {
+      "type": "stdio",
+      "command": "C:/Program Files (x86)/Beckhoff/TwinCAT/Functions/TF1140-TestFramework/McpServer/TcTestClientMcpServer.exe",
+      "args": [],
+      "cwd": "C:/Program Files (x86)/Beckhoff/TwinCAT/Functions/TF1140-TestFramework/McpServer",
+      "env": {},
+      "timeout_in_seconds": 600,
+      "mcp_config": {
+        "approval_required": true,
+        "continue_generating": true
+      }
+    }
+  }
+}

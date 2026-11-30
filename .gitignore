@@ -1,0 +1,48 @@
+# DECIDE WHAT YOU WANT IN THE ONLINE REPOSITORY!!
+# DOES AGENT INFORMATION NEED TO BE INCLUDED OR NOT?
+
+# Local agent state and per-user settings
+# Agent toolkit lives in CoAgent\ and docs\coagent\ (see docs\coagent\toolkit-overview.md).
+# To keep it out of an online repo, uncomment the next two lines.
+#/CoAgent/
+#/docs/coagent/
+# Root entry points (managed by the coagent-sync skill)
+#/AGENTS.md
+#/CLAUDE.md
+#/.mcp.json
+#/.github
+#/.claude
+#.copilot/
+#.claude/settings.local.json
+
+# TwinCAT projects in source\ are covered by source\.gitignore
+
+# Secrets / local config
+.env
+.env.*
+*.local.json
+.mcp.local.json
+
+# Logs and temp files
+*.log
+*.log.*
+*.tmp
+*.bak
+*.swp
+~$*
+
+# Node / Python (helper scripts)
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Visual studio code
+.vscode/*
+!.vscode/mcp.json
+.idea/
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store

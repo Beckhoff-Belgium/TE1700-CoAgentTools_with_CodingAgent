@@ -1,0 +1,14 @@
+{
+  "name": "tc-rag-server",
+  "command": "%DETECT%",
+  "args": [
+    "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\TcRagServer\\tc-rag-server\\tc_rag_server\\server.py"
+  ],
+  "detect": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\TcRagServer\\ragserver-venv\\Scripts\\python.exe",
+  "status": "connects-no-tools",
+  "note": "No vendor mcp.json exists; command, args and env come from postinstall\\mcp_register.ps1. Connects in Claude Code but exposed no tools in the last test (databases folder under ProgramData is empty; cause unconfirmed).",
+  "env": {
+    "TC_RAG_SERVER_PATH": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\TcRagServer\\tc-rag-server\\tc_rag_server",
+    "TC_RAG_SERVER_PD_PATH": "%ProgramData%\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcRagServer"
+  }
+}

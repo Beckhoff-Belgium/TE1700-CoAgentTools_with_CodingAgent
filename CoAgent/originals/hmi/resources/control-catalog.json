@@ -1,0 +1,181 @@
+{
+  "coreControls": [
+    "Button",
+    "Image",
+    "ToggleSwitch",
+    "TextBlock",
+    "ComboBox",
+    "TextBox",
+    "SpinBoxInput",
+    "Gauge",
+    "PageTitle",
+    "SectionTitle",
+    "TrendLineChart",
+    "BarChart",
+    "PieChart",
+    "EventGrid",
+    "AuditTrailGrid",
+    "DataGrid",
+    "Region",
+    "AccordionNavigation",
+    "Header"
+  ],
+  "controls": {
+    "Button": {
+      "summary": "Clickable button with optional icon and on-press action.",
+      "props": [
+        "label",
+        "icon",
+        "javaScript",
+        "writeToSymbol",
+        "setRegionContent"
+      ],
+      "bind": "writeToSymbol {variable, value} to write on press; setRegionContent {regionId, contentPage} to switch a Region to a content page - those two key names exactly, and both are required"
+    },
+    "Image": {
+      "summary": "Static image: a feather icon, or svg - the markup of your own SVG drawing (floor plan, schematic, equipment symbol), shown as a picture. Nothing inside it is live or clickable; controls placed over it are.",
+      "props": [
+        "icon",
+        "svg"
+      ]
+    },
+    "ToggleSwitch": {
+      "summary": "Two-state switch bound to a boolean variable.",
+      "props": [
+        "label",
+        "boolVariable"
+      ],
+      "bind": "boolVariable (two-way bool binding)"
+    },
+    "TextBlock": {
+      "summary": "Read-only text display, optionally bound to a variable.",
+      "props": [
+        "variable",
+        "formatString"
+      ],
+      "bind": "variable (live readout; pair with formatString, where {0} is the value and {0|.1f} one decimal, {0|d} an integer - not printf's %.1f)"
+    },
+    "ComboBox": {
+      "summary": "Dropdown selector for an enum or string variable.",
+      "props": [
+        "variable",
+        "enumItems"
+      ],
+      "bind": "variable (selected value)"
+    },
+    "TextBox": {
+      "summary": "Editable single-line text bound to a variable.",
+      "props": [
+        "variable"
+      ],
+      "bind": "variable (two-way text binding)"
+    },
+    "SpinBoxInput": {
+      "summary": "Numeric input with up/down spinners.",
+      "props": [
+        "variable"
+      ],
+      "bind": "variable (two-way numeric binding)"
+    },
+    "Gauge": {
+      "summary": "Linear or radial gauge for a numeric variable; gaugeType is \"radial\" or \"linear\", default linear.",
+      "props": [
+        "variable",
+        "gaugeType",
+        "minValue",
+        "maxValue"
+      ],
+      "bind": "variable (visual value)"
+    },
+    "PageTitle": {
+      "summary": "Large page heading text.",
+      "props": [
+        "label"
+      ],
+      "note": "Our alias, not a framework control: controlOf() in controlAttributes.ts creates a TextBlock with a bigger font."
+    },
+    "SectionTitle": {
+      "summary": "Mid-size section heading text.",
+      "props": [
+        "label"
+      ],
+      "note": "Our alias, not a framework control: controlOf() in controlAttributes.ts creates a TextBlock with a bigger font."
+    },
+    "TrendLineChart": {
+      "summary": "Time-series chart of historized symbols, one line per series.",
+      "props": [
+        "variables",
+        "duration",
+        "start",
+        "end"
+      ],
+      "bind": "variables[] - one object per series: {name: <historized symbol>, label?: <legend text>}. The time window is duration (seconds, or 5m/2h/P1D - the last that much, up to the newest sample) or start/end (a timespan, an ISO date-time in UTC, or the keywords First and Latest)",
+      "describeOnly": true
+    },
+    "BarChart": {
+      "summary": "Bar chart: array symbols as series, or single values as one bar each, named in the legend.",
+      "props": [
+        "variables",
+        "values",
+        "unit"
+      ],
+      "bind": "variables[] - one object per series: {arrayVariable: <array symbol>, label?: <legend text>}; or values[] - one object per bar: {variable: <number symbol>, label?: <legend text>}",
+      "describeOnly": true
+    },
+    "PieChart": {
+      "summary": "Pie chart of single values, one slice each in its own colour.",
+      "props": [
+        "values"
+      ],
+      "bind": "values[] - one object per slice: {variable: <number symbol>, label?: <slice name>}",
+      "describeOnly": true
+    },
+    "EventGrid": {
+      "summary": "Grid of the server's live events and alarms.",
+      "props": [
+        "pagingPrompt",
+        "filter"
+      ],
+      "bind": "no variable - it subscribes to the server events. `filter` picks which, in any of four shapes: \"all\" for every message; a domain or a list of them ([\"TcHmiAlarm\"]); a filter expression the server parses (\"severity >= 2 && domain == TcHmiAlarm\"); or the condition array itself ([{path, comparator, value}, {logic: \"OR\"}, ...]). Left out, it shows the framework default of TcHmiEventLogger and TcHmiAlarm only. Fields: domain, sourceDomain, name, text, sessionId, id, timeRaised, timeCleared, timeConfirmed, type (0 Message, 1 Alarm), severity (-1 Diagnostics, 0 Verbose, 1 Info, 2 Warning, 3 Error, 4 Critical), alarmState (0 Raised, 1 Confirmed, 2 Cleared, 3 ClearedAndConfirmed, 4 Invalid), confirmationState (0 NotSupported, 1 NotRequired, 2 Wait, 3 Confirmed, 4 Reset), isActive",
+      "describeOnly": true,
+      "note": "No duration: the grid has no relative-time attribute, so a window would have to be baked in as a fixed timestamp and go stale. It was accepted and ignored; refusing it names filter instead."
+    },
+    "AuditTrailGrid": {
+      "summary": "Grid of audit-trail records; needs the TcHmiAuditTrail extension.",
+      "props": [
+        "pagingPrompt"
+      ],
+      "describeOnly": true
+    },
+    "DataGrid": {
+      "summary": "Table bound to an array symbol, one row per element. columns: property names, or column objects whose fields DescribeControl lists; missing required fields are filled in (TextBlock, 1 factor wide, read-only).",
+      "props": [
+        "variable",
+        "columns",
+        "columnTitle"
+      ],
+      "bind": "variable - the array symbol, written to data-tchmi-src-data as a plain binding",
+      "describeOnly": true
+    },
+    "Region": {
+      "summary": "Container that swaps between content pages.",
+      "props": [
+        "initialContent"
+      ]
+    },
+    "AccordionNavigation": {
+      "summary": "Sidebar navigation with collapsible sections. navigationItems: [{name, id, content, icon?, subItems?}]; icon is a feather icon name or an image path in the project.",
+      "props": [
+        "navigationItems",
+        "targetRegion"
+      ]
+    },
+    "Header": {
+      "summary": "Top header bar with status and quick actions. headerItems: [{itemType, ...}] with that type's own fields; the layout fields (priority, alignment, sizes, classList, accessRights) are filled in. DescribeControl lists the types and their fields (a theme switch is ThemeSelect).",
+      "props": [
+        "headerItems",
+        "expandable"
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "TcTestClientMCPServer",
+  "command": "C:/Program Files (x86)/Beckhoff/TwinCAT/Functions/TF1140-TestFramework/McpServer/TcTestClientMcpServer.exe",
+  "args": null,
+  "detect": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\Functions\\TF1140-TestFramework\\McpServer\\TcTestClientMcpServer.exe",
+  "status": "vendor-config",
+  "note": "Launch command, args and env taken from the vendor's own mcp.json; not yet tested here.",
+  "cwd": "C:/Program Files (x86)/Beckhoff/TwinCAT/Functions/TF1140-TestFramework/McpServer",
+  "source": "vendor mcp.json (TcTestClientMCPServer)"
+}

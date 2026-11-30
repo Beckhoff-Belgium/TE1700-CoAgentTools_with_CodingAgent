@@ -1,0 +1,17 @@
+{
+    "ba-filesearch-mcp": {
+        "command": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\CoAgentSearch\\.venv\\Scripts\\python.exe",
+        "args": [
+            "-m",
+            "ba_filesearch_mcp"
+        ],
+        "env": {
+            "AGENT_MODE": "COAGENT_SEARCH"
+        },
+        "mcp_config": {
+            "approval_required": false,
+            "continue_generating": true
+        },
+        "trust_annotations": true
+    }
+}

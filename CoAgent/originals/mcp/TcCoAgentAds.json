@@ -1,0 +1,19 @@
+{
+  "name": "TcCoAgentAds",
+  "command": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\TcCoAgentAds\\TwinCAT.Ads.McpServer.exe",
+  "args": [
+    "--McpServer:AllowReadOperations=true",
+    "--McpServer:AllowRouteManagement=true",
+    "--McpServer:AllowWriteOperations=true",
+    "--McpServer:RequireExplicitWriteConfirmation=true",
+    "--McpServer:EnableWriteAuditLog=true",
+    "--McpServer:AuditLogPath=%ProgramData%\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcCoAgentAds\\logs\\mcp-write-audit.log",
+    "--McpServer:ValidateWriteValues=true",
+    "--McpServer:MaxWritesPerMinute=10",
+    "--McpServer:EnableToolAuditLog=true"
+  ],
+  "detect": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\TcCoAgentAds\\TwinCAT.Ads.McpServer.exe",
+  "status": "vendor-config",
+  "note": "Launch command, args and env taken from the vendor's own mcp.json; not yet tested here.",
+  "source": "vendor mcp.json (twincat-ads)"
+}

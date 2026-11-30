@@ -1,0 +1,2 @@
+# Verbatim Beckhoff copies: never convert line endings, keep byte-identical to the source
+guidances/** -text

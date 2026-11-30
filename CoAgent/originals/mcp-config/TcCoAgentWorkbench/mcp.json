@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "sysman-mcp": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\TcCoAgentWorkbench\\package\\mcp-workbench.js"],
+      "env": {},
+      "trust_annotations": true,
+      "timeout_in_seconds": 120,
+      "mcp_config": {
+        "approval_required": true,
+        "continue_generating": true
+      }
+    }
+  }
+}

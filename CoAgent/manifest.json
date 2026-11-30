@@ -1,0 +1,403 @@
+{
+  "items": {
+    "agent:agents\\learn.md": {
+      "kind": "agent",
+      "dest": "agents\\learn.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\learn.md",
+      "sha256": "81EAEDBB853746B140DBD85642DFF810025C3E76C6BF9A742ACA3E40EFAAAAB6",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "agent:agents\\plc\\refactor.md": {
+      "kind": "agent",
+      "dest": "agents\\plc\\refactor.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\refactor.md",
+      "sha256": "1C5F0D54AAF0572347FC5F5C8454DA5121A4EA7EDBB9F71AEF654F86C250E889",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "hmi-host:hmi\\host-agents\\claude\\tchmi-javascript.md": {
+      "kind": "hmi-host",
+      "dest": "hmi\\host-agents\\claude\\tchmi-javascript.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\dist\\host-agents\\claude\\tchmi-javascript.md",
+      "sha256": "3DCCC7D0BB6DED54CC3B3632887EA058769E390B1B460F5B21B133E16A55F9E8",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "skill:agents\\plc\\skills\\library-lookup\\SKILL.md": {
+      "kind": "skill",
+      "dest": "agents\\plc\\skills\\library-lookup\\SKILL.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\skills\\library-lookup\\SKILL.md",
+      "sha256": "A958B40B71699E6A3163B1973E7EABA992DDE5D46B08859FDC1E123BA19B7725",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "agent:agents\\plc\\docs-researcher.md": {
+      "kind": "agent",
+      "dest": "agents\\plc\\docs-researcher.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\docs-researcher.md",
+      "sha256": "5569803A33BEF7487EAF1A258EE7830E482541ECF842DFB9C0C25E0D2921C1C1",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "skill:agents\\plc\\skills\\plc-asynchronous-library-calls\\SKILL.md": {
+      "kind": "skill",
+      "dest": "agents\\plc\\skills\\plc-asynchronous-library-calls\\SKILL.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\skills\\plc-asynchronous-library-calls\\SKILL.md",
+      "sha256": "4A72D59240682C3E2B44DF93E90546E76F7AA79F560B2F19B8273F39AC46C057",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "hmi-host-skill:hmi\\host-skills\\copilot\\tchmi-extensiongenerator\\SKILL.md": {
+      "kind": "hmi-host-skill",
+      "dest": "hmi\\host-skills\\copilot\\tchmi-extensiongenerator\\SKILL.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\dist\\host-skills\\copilot\\tchmi-extensiongenerator\\SKILL.md",
+      "sha256": "85D3D31CE9A3BA0D30050BF1A73826CBC2FEBF5473B116CE7C2A855AFAD4EC95",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "skill:agents\\plc\\skills\\plc-arrays-and-strings\\SKILL.md": {
+      "kind": "skill",
+      "dest": "agents\\plc\\skills\\plc-arrays-and-strings\\SKILL.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\skills\\plc-arrays-and-strings\\SKILL.md",
+      "sha256": "31E532281A71C7B59510E083D9B43858B07741374E7A7674D0E8CFF54E6F11EE",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "skill:agents\\plc\\skills\\plc-oop-design\\SKILL.md": {
+      "kind": "skill",
+      "dest": "agents\\plc\\skills\\plc-oop-design\\SKILL.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\skills\\plc-oop-design\\SKILL.md",
+      "sha256": "BA91F5AF797746E92CAB1D55572D13E39F9180C22968AE08A5F688479BBF94DF",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "hmi-host:hmi\\host-agents\\claude\\tchmi-extensiongenerator.md": {
+      "kind": "hmi-host",
+      "dest": "hmi\\host-agents\\claude\\tchmi-extensiongenerator.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\dist\\host-agents\\claude\\tchmi-extensiongenerator.md",
+      "sha256": "D5D21046D9AF939BEF013FC779E6DB4E3133A05384261EB95A419AC422DC086B",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "agent:agents\\plc\\explorer.md": {
+      "kind": "agent",
+      "dest": "agents\\plc\\explorer.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\explorer.md",
+      "sha256": "F2CD9F1FB5B44056F17574E8DFB8DD89F1728AB785371D2A81F586FEB5C2BACA",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "hmi-host:hmi\\host-agents\\claude\\tchmi.md": {
+      "kind": "hmi-host",
+      "dest": "hmi\\host-agents\\claude\\tchmi.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\dist\\host-agents\\claude\\tchmi.md",
+      "sha256": "EF16CEED649263A6B4644144044420A2158730580389EDD0FC58AB8A2030DD60",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "agent:agents\\plc\\reviewer.md": {
+      "kind": "agent",
+      "dest": "agents\\plc\\reviewer.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\reviewer.md",
+      "sha256": "2938C742C5E8070A94C668DB5104DE09752BD7CD801ED0D564DC69B65AABDC24",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "hmi-resource:hmi\\resources\\control-catalog.json": {
+      "kind": "hmi-resource",
+      "dest": "hmi\\resources\\control-catalog.json",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\resources\\control-catalog.json",
+      "sha256": "8F00CEF76D4C4F5ED83DA2D07A2682E5BA1F23555F1B9D9CDBF6726B32478C2F",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "skill:agents\\plc\\skills\\plc-remanent-state\\SKILL.md": {
+      "kind": "skill",
+      "dest": "agents\\plc\\skills\\plc-remanent-state\\SKILL.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\skills\\plc-remanent-state\\SKILL.md",
+      "sha256": "6CBE0A3C650847781011835EAD5F986D4FF16E774396E71F0BC51827C9D78A2C",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "agent:agents\\plc\\iomapper.md": {
+      "kind": "agent",
+      "dest": "agents\\plc\\iomapper.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\iomapper.md",
+      "sha256": "1D1C420E3F851B61CC26DBF55E4787415CBADFB921E3A5F13322C0B9482CEDC6",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "hmi-agent:hmi\\agents\\javascript-agent\\Agents.md": {
+      "kind": "hmi-agent",
+      "dest": "hmi\\agents\\javascript-agent\\Agents.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\dist\\agents\\javascript-agent\\Agents.md",
+      "sha256": "EB2B4BF29CD8205A9B320D144E7781C29F7120C9B32A8EBED4EB06377E6DB7D2",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "mcp-server:mcp\\tc-rag-server.json": {
+      "kind": "mcp-server",
+      "dest": "mcp\\tc-rag-server.json",
+      "source": "",
+      "sha256": "FEDFCF7714F9F6D19FE82CDA9FDCDB1B61425619E260DEA4A087B59E605789F8",
+      "importedAt": "2026-11-29T09:32:25"
+    },
+    "hmi-agent:hmi\\agents\\extension-generator\\Agents.md": {
+      "kind": "hmi-agent",
+      "dest": "hmi\\agents\\extension-generator\\Agents.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\dist\\agents\\extension-generator\\Agents.md",
+      "sha256": "2E60FAEC57A6F381E546FBD85B9C783C1F4F6BD4BCD6939D4BF39CD31B1BF711",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "skill:agents\\plc\\skills\\st-expression-semantics\\SKILL.md": {
+      "kind": "skill",
+      "dest": "agents\\plc\\skills\\st-expression-semantics\\SKILL.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\skills\\st-expression-semantics\\SKILL.md",
+      "sha256": "F2ACECF229B300971D8B9B7B6448A6FDB4B903BFC5AB6430F7661692B4F43670",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "skill:agents\\plc\\skills\\plc-library-selection\\SKILL.md": {
+      "kind": "skill",
+      "dest": "agents\\plc\\skills\\plc-library-selection\\SKILL.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\skills\\plc-library-selection\\SKILL.md",
+      "sha256": "B5CAC88254EA4AA79AB0D35DF0C9852CC8BDAC0E14B4030F25A5F36035E1A7B8",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "skill:agents\\plc\\skills\\plc-task-data-sharing\\SKILL.md": {
+      "kind": "skill",
+      "dest": "agents\\plc\\skills\\plc-task-data-sharing\\SKILL.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\skills\\plc-task-data-sharing\\SKILL.md",
+      "sha256": "7CA0DA0F72884A6068C638698D8AF050FF1265B39570BF4F231FA99969B415DB",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "hmi-resource:hmi\\resources\\tools.json": {
+      "kind": "hmi-resource",
+      "dest": "hmi\\resources\\tools.json",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\resources\\tools.json",
+      "sha256": "39A4AC5328B6AE8D1CFCACCB3D807162BF869DBCE5DD1293FA0A77B243F04CAA",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "hmi-host:hmi\\host-agents\\claude\\tchmi-serveragent.md": {
+      "kind": "hmi-host",
+      "dest": "hmi\\host-agents\\claude\\tchmi-serveragent.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\dist\\host-agents\\claude\\tchmi-serveragent.md",
+      "sha256": "61C7C33519666BBF9493E872DAF15F35490D5A02D062686F3A67BA9D3FD3D219",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "hmi-agent:hmi\\agents\\Agents.md": {
+      "kind": "hmi-agent",
+      "dest": "hmi\\agents\\Agents.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\dist\\agents\\Agents.md",
+      "sha256": "CC9168CC628B82171004DC41A4063F3213DDA8C5C783436ED87678662876ADF7",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "hmi-resource:hmi\\resources\\extension-api.json": {
+      "kind": "hmi-resource",
+      "dest": "hmi\\resources\\extension-api.json",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\resources\\extension-api.json",
+      "sha256": "BC8DB58851CB0F328824E16AFFF447FAEA86D1338B1EBA4573574535308F5C67",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "agent:agents\\plc\\coder-fs.md": {
+      "kind": "agent",
+      "dest": "agents\\plc\\coder-fs.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\coder-fs.md",
+      "sha256": "512F62960690C2FA19A4BB11A90AA84A7418C289D01A4F5F96C440B215AF66BF",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "skill:agents\\plc\\skills\\plc-fb-lifecycle\\SKILL.md": {
+      "kind": "skill",
+      "dest": "agents\\plc\\skills\\plc-fb-lifecycle\\SKILL.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\skills\\plc-fb-lifecycle\\SKILL.md",
+      "sha256": "8BB42E29F90497A124B365CA7BE5F846F7C60609F7DCA16698D3B581D36F4833",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "mcp-server:mcp\\TcCoAgentAds.json": {
+      "kind": "mcp-server",
+      "dest": "mcp\\TcCoAgentAds.json",
+      "source": "",
+      "sha256": "CF2601092D93ED7269D4B75DD91BF182A8C9E4371CCE03D3C4A14A9FADD1495F",
+      "importedAt": "2026-11-29T09:32:43"
+    },
+    "skill:agents\\plc\\skills\\plc-references-and-parameters\\SKILL.md": {
+      "kind": "skill",
+      "dest": "agents\\plc\\skills\\plc-references-and-parameters\\SKILL.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\skills\\plc-references-and-parameters\\SKILL.md",
+      "sha256": "EE6E9FDF59E82D85F6679851A6AD381D7528D4BA02BCC7C46382F4A60738CA55",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "hmi-resource:hmi\\resources\\registration.json": {
+      "kind": "hmi-resource",
+      "dest": "hmi\\resources\\registration.json",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\resources\\registration.json",
+      "sha256": "05230D8D232F2AA2E70F905DC0EFDD8EDC3C4395E983C20628A5711418F3A282",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "mcp-server:mcp\\TcCoAgentWorkbench.json": {
+      "kind": "mcp-server",
+      "dest": "mcp\\TcCoAgentWorkbench.json",
+      "source": "",
+      "sha256": "CE315FFFCC08CA91C59FC66BFE2B18E77883C4B0B7C89638CA7D83E551C97C66",
+      "importedAt": "2026-11-29T09:32:25"
+    },
+    "hmi-host-skill:hmi\\host-skills\\copilot\\tchmi-javascript\\SKILL.md": {
+      "kind": "hmi-host-skill",
+      "dest": "hmi\\host-skills\\copilot\\tchmi-javascript\\SKILL.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\dist\\host-skills\\copilot\\tchmi-javascript\\SKILL.md",
+      "sha256": "58399F70A608A33FB65AE779BF4C5E0617768F0595DC1B8E8A827B79EE103CE8",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "orchestrator:agents\\plc\\orchestrator.md": {
+      "kind": "orchestrator",
+      "dest": "agents\\plc\\orchestrator.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\orchestrator.md",
+      "sha256": "AA1678FBB61B1B22C77B02459F5A7DB11338EA3FF01ECFC877313E73C1FF237D",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "hmi-host:hmi\\host-agents\\copilot\\tchmi.agent.md": {
+      "kind": "hmi-host",
+      "dest": "hmi\\host-agents\\copilot\\tchmi.agent.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\dist\\host-agents\\copilot\\tchmi.agent.md",
+      "sha256": "9FD39A567E4A9A93BD1F86D0C0AEAC3967955F4EAA462D98405557CC62444F16",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "hmi-host-skill:hmi\\host-skills\\copilot\\tchmi-serveragent\\SKILL.md": {
+      "kind": "hmi-host-skill",
+      "dest": "hmi\\host-skills\\copilot\\tchmi-serveragent\\SKILL.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\dist\\host-skills\\copilot\\tchmi-serveragent\\SKILL.md",
+      "sha256": "052FE13FFA35C4CADB7F080048E3490E47828B49052A4E9B186E4218508A2A86",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "hmi-agent:hmi\\agents\\server-agent\\Agents.md": {
+      "kind": "hmi-agent",
+      "dest": "hmi\\agents\\server-agent\\Agents.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\dist\\agents\\server-agent\\Agents.md",
+      "sha256": "ECA5466F79C436FF940BE70E4AC3CEE93CDF1F4D4949856CB7B648DA350F6E1B",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "skill:agents\\plc\\skills\\build-diagnostics\\SKILL.md": {
+      "kind": "skill",
+      "dest": "agents\\plc\\skills\\build-diagnostics\\SKILL.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\skills\\build-diagnostics\\SKILL.md",
+      "sha256": "FD3ED086720235D3C2BEBBCF9E8ED351CC56223A3630C865462A4F9851014C37",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "mcp-server:mcp\\infosys-search.json": {
+      "kind": "mcp-server",
+      "dest": "mcp\\infosys-search.json",
+      "source": "",
+      "sha256": "B7FF967878A27D0B7481AD3DCAC1731E57256DB4D97C9F93D3EA67E6641A7E30",
+      "importedAt": "2026-11-29T09:32:25"
+    },
+    "skill:agents\\plc\\skills\\structured-text-layout\\SKILL.md": {
+      "kind": "skill",
+      "dest": "agents\\plc\\skills\\structured-text-layout\\SKILL.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\skills\\structured-text-layout\\SKILL.md",
+      "sha256": "EA81B9378DDE482027EDC6CC148621A39BD7A5B511CB45C324DCB1B1F10F5962",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "skill:agents\\plc\\skills\\plc-dynamic-memory\\SKILL.md": {
+      "kind": "skill",
+      "dest": "agents\\plc\\skills\\plc-dynamic-memory\\SKILL.md",
+      "source": "C:\\Program Files (x86)\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents\\plc\\skills\\plc-dynamic-memory\\SKILL.md",
+      "sha256": "28673E3F1D34F8C04711FE6BE1D1A89D9C5F710551F9469EF6987C9B13F56681",
+      "importedAt": "2026-11-29T08:36:47"
+    },
+    "guidance:guidance\\CoAgentSearch\\agents.md": {
+      "kind": "guidance",
+      "dest": "guidance\\CoAgentSearch\\agents.md",
+      "source": "C:\\ProgramData\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\CoAgentSearch\\agents.md",
+      "sha256": "C984000E7E0E9332FA6051EE496FE26FFEBDA0FFE1D693E285D75413E858B076",
+      "importedAt": "2026-11-29T09:32:25"
+    },
+    "mcp-config:mcp-config\\CoAgentSearch\\mcp.json": {
+      "kind": "mcp-config",
+      "dest": "mcp-config\\CoAgentSearch\\mcp.json",
+      "source": "C:\\ProgramData\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\CoAgentSearch\\mcp.json",
+      "sha256": "512DB75A2ABD23C7197621111B9884330A03672F45DBB895F2C3DA289DEB15D2",
+      "importedAt": "2026-11-29T09:32:25"
+    },
+    "guidance:guidance\\TcCoAgentAds\\agents.md": {
+      "kind": "guidance",
+      "dest": "guidance\\TcCoAgentAds\\agents.md",
+      "source": "C:\\ProgramData\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcCoAgentAds\\agents.md",
+      "sha256": "15CD32C50BCCADA12FE3461488E517CEF70465D14E9DE0C7D41A48CBDFBD1BDD",
+      "importedAt": "2026-11-29T09:32:25"
+    },
+    "mcp-config:mcp-config\\TcCoAgentAds\\mcp.json": {
+      "kind": "mcp-config",
+      "dest": "mcp-config\\TcCoAgentAds\\mcp.json",
+      "source": "C:\\ProgramData\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcCoAgentAds\\mcp.json",
+      "sha256": "53EE90D908CB8252142F51D307B3EC3A8D809A8B967120E1F68F5362A036D797",
+      "importedAt": "2026-11-29T09:32:25"
+    },
+    "guidance:guidance\\TcCoAgentAds\\deviceManager\\agents.md": {
+      "kind": "guidance",
+      "dest": "guidance\\TcCoAgentAds\\deviceManager\\agents.md",
+      "source": "C:\\ProgramData\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcCoAgentAds\\deviceManager\\agents.md",
+      "sha256": "B46EE91315F63E4BF448B03A52A8FFE1567D246E3CC01090F86D793FD72A5901",
+      "importedAt": "2026-11-29T09:32:25"
+    },
+    "guidance:guidance\\TcCoAgentAds\\fileAccess\\agents.md": {
+      "kind": "guidance",
+      "dest": "guidance\\TcCoAgentAds\\fileAccess\\agents.md",
+      "source": "C:\\ProgramData\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcCoAgentAds\\fileAccess\\agents.md",
+      "sha256": "CCB86810DA977A74712CA389908CCDA4F39747BAE621CC4F4CBFD1032D01262C",
+      "importedAt": "2026-11-29T09:32:25"
+    },
+    "guidance:guidance\\TcCoAgentAds\\routeHandling\\agents.md": {
+      "kind": "guidance",
+      "dest": "guidance\\TcCoAgentAds\\routeHandling\\agents.md",
+      "source": "C:\\ProgramData\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcCoAgentAds\\routeHandling\\agents.md",
+      "sha256": "03162ACFFE8B8F4D7D0D74EAFEA607176CF0F43001D69E4A50EDC6DB621074A4",
+      "importedAt": "2026-11-29T09:32:25"
+    },
+    "guidance:guidance\\TcCoAgentAds\\symbolExplorer\\agents.md": {
+      "kind": "guidance",
+      "dest": "guidance\\TcCoAgentAds\\symbolExplorer\\agents.md",
+      "source": "C:\\ProgramData\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcCoAgentAds\\symbolExplorer\\agents.md",
+      "sha256": "B84ABB6C9980E5E420CF203D4E168479EA60EB1D9A70BA4A4D8D05CD981BB711",
+      "importedAt": "2026-11-29T09:32:25"
+    },
+    "guidance:guidance\\TcCoAgentAds\\symbolWriter\\agents.md": {
+      "kind": "guidance",
+      "dest": "guidance\\TcCoAgentAds\\symbolWriter\\agents.md",
+      "source": "C:\\ProgramData\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcCoAgentAds\\symbolWriter\\agents.md",
+      "sha256": "9D249C41626B09876DC3636B24F9D5977DFED7C062B19721FFDED8964FC2704F",
+      "importedAt": "2026-11-29T09:32:25"
+    },
+    "guidance:guidance\\TcCoAgentAds\\targetInspector\\agents.md": {
+      "kind": "guidance",
+      "dest": "guidance\\TcCoAgentAds\\targetInspector\\agents.md",
+      "source": "C:\\ProgramData\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcCoAgentAds\\targetInspector\\agents.md",
+      "sha256": "64B89D7EDE526022B60A6318882AA626A32ABEDE2AC945E2604AD3AB46ACBB44",
+      "importedAt": "2026-11-29T09:32:25"
+    },
+    "guidance:guidance\\TcCoAgentWorkbench\\agents.md": {
+      "kind": "guidance",
+      "dest": "guidance\\TcCoAgentWorkbench\\agents.md",
+      "source": "C:\\ProgramData\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcCoAgentWorkbench\\agents.md",
+      "sha256": "7597F1CF076A7AC1579A6794860530D0BFA569DEC9B4604D62327FC0ACEF038C",
+      "importedAt": "2026-11-29T09:32:25"
+    },
+    "mcp-config:mcp-config\\TcCoAgentWorkbench\\mcp.json": {
+      "kind": "mcp-config",
+      "dest": "mcp-config\\TcCoAgentWorkbench\\mcp.json",
+      "source": "C:\\ProgramData\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcCoAgentWorkbench\\mcp.json",
+      "sha256": "F9BBC83F7A8F24BF50B8C4D7BD89E455E5D479B00BF8829A2368A17854040D85",
+      "importedAt": "2026-11-29T09:32:25"
+    },
+    "guidance:guidance\\TcRagServer\\agents.md": {
+      "kind": "guidance",
+      "dest": "guidance\\TcRagServer\\agents.md",
+      "source": "C:\\ProgramData\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcRagServer\\agents.md",
+      "sha256": "EF8DFF873DE9224A5BA8D77A8B0CAF648CD283B3A6F09C4B5185623EC26A1F5B",
+      "importedAt": "2026-11-29T09:32:25"
+    },
+    "mcp-server:mcp\\TcTestClientMCPServer.json": {
+      "kind": "mcp-server",
+      "dest": "mcp\\TcTestClientMCPServer.json",
+      "source": "",
+      "sha256": "99003AD4B5FC6E446CE56BCAC0F0A1316E36A4AC98D72282FF669B213C787A57",
+      "importedAt": "2026-11-29T10:43:21"
+    },
+    "guidance:guidance\\TcTestClientMCPServer\\agents.md": {
+      "kind": "guidance",
+      "dest": "guidance\\TcTestClientMCPServer\\agents.md",
+      "source": "C:\\ProgramData\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcTestClientMCPServer\\agents.md",
+      "sha256": "DAB2114FBA39B6716C7296B74D4805ADEE09F90AAE35F094CF0EE2182F3B2D60",
+      "importedAt": "2026-11-29T10:43:21"
+    },
+    "mcp-config:mcp-config\\TcTestClientMCPServer\\mcp.json": {
+      "kind": "mcp-config",
+      "dest": "mcp-config\\TcTestClientMCPServer\\mcp.json",
+      "source": "C:\\ProgramData\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcTestClientMCPServer\\mcp.json",
+      "sha256": "A79431B40DD748EB5E6139F6C051487638C39459B825C180354A6CB8CF503960",
+      "importedAt": "2026-11-29T10:43:21"
+    }
+  }
+}

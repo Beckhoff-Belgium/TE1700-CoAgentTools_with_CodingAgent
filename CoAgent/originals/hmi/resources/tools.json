@@ -1,0 +1,1144 @@
+[
+  {
+    "name": "ChangeTheme",
+    "description": "Changes the current theme.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "theme": {
+          "type": "string",
+          "enum": [
+            "Base",
+            "Base-Dark"
+          ]
+        }
+      },
+      "required": [
+        "theme"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "ClearHMI",
+    "description": "Clears the HMI project: the controls on Desktop.view, every .content page, every .css, .js and .ts carrying the 'TcHmi agent generated' line (whichever session wrote it), and any other file CreateProjectFile created in this session. The project's own files are left alone.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "CreateProjectFile",
+    "description": "Creates a project file and writes its content in one call. The kind of file follows the extension: a .content page (a new screen), .view, .css stylesheet, .js or .ts script. Every .css and .js outside Themes/ and a Function's folder is registered automatically - never write a <link> or <script> tag for one. A plain .js is an ES module, so its declarations are not callable from a control event; for that pass templateName \"Function (JavaScript)\". Fill a .content or .view with CreateControls on the same targetPartial. If the file already exists, the tool returns a message asking whether to overwrite; set overwrite=true only after the user has confirmed.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "targetPartial": {
+          "type": "string",
+          "description": "Project-relative path of the file to create, e.g. Pages/Overview.content or Styles/Background.css. Mapped extensions: .content, .view, .css, .js, .ts, .html, .json, .xml, .txt, .theme. A .localization file cannot be created here - its template opens a dialog in Visual Studio; ask the user to add it from the Solution Explorer. Subfolders are allowed; a leading slash, a drive letter and \"..\" are not."
+        },
+        "content": {
+          "type": "string",
+          "description": "Full content of the file. Leave it out to keep the template's own content.",
+          "maxLength": 200000
+        },
+        "templateName": {
+          "type": "string",
+          "description": "Item template to use instead of the one chosen from the extension; any other than these or an extension's own is refused. \"Function (JavaScript)\" or \"Function (TypeScript)\" creates a global function: the script plus the .function.json descriptor that lists it in the configuration window and the action wizard - a plain .js is never callable from a control. The prebuilt pages are \"Dashboard\", \"Tiles\", \"Settings\", \"Events\", \"Events (responsive)\", \"EtherCAT Diagnostics\", \"EtherCAT Diagnostics (responsive)\", \"Big Picture\", \"Scrolling Breadcrumb\", \"Simple Container\" and \"LoginPage\"; create one without content and add to it with CreateControls. The theme folders are \"Theme\", \"Base Theme (BaseTemplate)\", \"Base Theme (WebNavigation)\", \"Base-Dark Theme (BaseTemplate)\" and \"Base-Dark Theme (WebNavigation)\", also without content."
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "With height: fixes a plain .content page's root to this canvas width in px - a fixed page for a picture (a drawing with curves or symbols, a photo). It is laid out in absolute px at that size and nothing on it stretches; a narrower Region scrolls it, a wider one shows it at that size. Use 1024 (a small tablet). Without either the page stretches to its Region's width."
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "With width: the canvas height in px - a 768 px tablet below the 96 px header is 672."
+        },
+        "overwrite": {
+          "type": "boolean",
+          "description": "Replace an existing file. Only set to true after explicit user confirmation.",
+          "default": false
+        }
+      },
+      "required": [
+        "targetPartial"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "RemoveProjectFile",
+    "description": "Deletes a project file: a .content page, .view, .css, .js, .ts or any other file in the project. Removing a Function's .js removes its .function.json descriptor too, so the project is not left naming a file that is gone. Desktop.view cannot be removed - clear its controls with RemoveControls instead.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "targetPartial": {
+          "type": "string",
+          "description": "Project-relative path of the file to remove, e.g. Styles/Background.css or Pages/Overview.content."
+        }
+      },
+      "required": [
+        "targetPartial"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "CreateControls",
+    "description": "Creates controls on a page or inside a Grid column. Each item gives a control 'name', layout (top/left/width/height) and a 'props' object with control-specific settings. Core controls are documented in the agent prompt; call DescribeControl for charts, tabular grids, and installed extra controls to learn their props. To update an existing control, first call RemoveControls with its id, then call CreateControls again to recreate it. Always provide targetPartial to select the page. Batch all controls for one Grid cell/section in one call. Calls on the designer run one at a time: parallel calls are queued, so send the calls for one page one after another rather than in parallel.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "controls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "controlType": {
+                "type": "string",
+                "enum": [
+                  "Button",
+                  "Image",
+                  "ToggleSwitch",
+                  "TextBlock",
+                  "ComboBox",
+                  "TextBox",
+                  "SpinBoxInput",
+                  "Gauge",
+                  "PageTitle",
+                  "SectionTitle",
+                  "TrendLineChart",
+                  "BarChart",
+                  "PieChart",
+                  "EventGrid",
+                  "AuditTrailGrid",
+                  "DataGrid",
+                  "Region",
+                  "AccordionNavigation",
+                  "Header"
+                ],
+                "description": "Control type to create."
+              },
+              "id": {
+                "type": "string",
+                "description": "Unique id"
+              },
+              "parent": {
+                "type": "string",
+                "description": "Id of a parent Grid when placed inside a grid cell."
+              },
+              "gridColumn": {
+                "type": "string",
+                "description": "Grid column line counted from 1, e.g. \"2\"; \"1 / 3\" spans two columns."
+              },
+              "gridRow": {
+                "type": "string",
+                "description": "Grid row line counted from 1, default \"1\"."
+              },
+              "top": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Top position in px (on page, or inside the grid column). REQUIRED. First control in a section uses top: 0; each next control uses previous top + previous height + 8 (gap). A control placed on an Image drawing or a card takes its y on it instead."
+              },
+              "left": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Left position in px (on page, or inside the grid column). Default 0: most controls in a grid column then sit at its 8 px padding, titles and gauges at 0; a gauge or chart on a card or drawing keeps its left and width. Used for an icon next to its title (icon left:8, title left: 8 + icon_width + 8), navigation buttons on Desktop.view and controls placed on an Image drawing or a card; sections side by side are Grid columns."
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Width in px. Omit for full-width core controls (PageTitle, SectionTitle, Header, Region, EventGrid, TrendLineChart, BarChart, AuditTrailGrid, DataGrid). For installed/complex controls (e.g. FileExplorer, RecipeEdit) decide the size yourself and set it: span the page for a standalone control, else a specific px width. Omitting uses the control's natural size (call DescribeControl for defaultSize)."
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Height in px. For installed/complex controls (e.g. FileExplorer) decide the size yourself and set a tall height for a standalone control. Core control defaults if omitted: Button/ToggleSwitch/TextBox/SpinBoxInput/SectionTitle 40, TextBlock 28, Image 40, PageTitle 60, Gauge 200, TrendLineChart/BarChart 300, EventGrid/AuditTrailGrid/DataGrid 400, Header 96. A Region on a view fills it to the bottom and drops a height; on a content page it keeps one. Installed controls omitted use their natural size (call DescribeControl for defaultSize)."
+              },
+              "props": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Control-specific properties (e.g. label, variable, icon, svg, javaScript, writeToSymbol, enumItems, variables). Core control props are documented in the agent prompt; call DescribeControl for charts, tabular grids, and installed extras."
+              }
+            },
+            "required": [
+              "controlType",
+              "id",
+              "top"
+            ]
+          },
+          "description": "Array of controls to create."
+        },
+        "parent": {
+          "type": "string",
+          "description": "Id of the parent Grid container. Required when placing controls inside a Grid column."
+        },
+        "gridColumn": {
+          "type": "string",
+          "description": "Grid column line counted from 1, e.g. \"2\"; \"1 / 3\" spans two columns."
+        },
+        "gridRow": {
+          "type": "string",
+          "description": "Grid row line counted from 1, default \"1\"."
+        },
+        "targetPartial": {
+          "type": "string",
+          "description": "Target page to open and edit before executing the tool, e.g. Desktop.view or Settings.content"
+        }
+      },
+      "required": [
+        "controls",
+        "targetPartial"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "CreateGrid",
+    "description": "Creates a TcHmiGridContainer (framework 14.4+) that divides a page area into columns (and optionally multiple rows). The server sizes it: every row is as tall as the tallest child in the grid plus 10 px, so the grid is rows x (tallest child + 10 px) tall. Full width (100%%) with a minimum of 800px. Position vertically with 'top'. Multiple grids per page allowed. Place controls inside cells using CreateControls (one call per cell).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique id"
+        },
+        "gridTemplateColumns": {
+          "type": "string",
+          "description": "Column widths as fr factors, e.g. \"1fr 1fr\" or \"1fr 3fr\"."
+        },
+        "parent": {
+          "type": "string",
+          "description": "Id of an existing Grid to nest this grid in. Omit to place the grid on the page itself. The parent must already be on the page."
+        },
+        "top": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "REQUIRED. Vertical position of the grid on the page in px. Multiple stacked grids must use different top values. E.g. 60 to start below a 60px PageTitle."
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Explicit height in px. Usually omit this \u2014 the server sizes the grid to rows x (tallest child + 10 px)."
+        },
+        "stretchToBottom": {
+          "type": "boolean",
+          "description": "If true, grid stretches from its top position to the bottom of the page. Use for the navigation Grid that holds AccordionNavigation + Region."
+        },
+        "targetPartial": {
+          "type": "string",
+          "description": "Target page to open and edit before executing the tool, e.g. Desktop.view or Settings.content"
+        }
+      },
+      "required": [
+        "id",
+        "gridTemplateColumns",
+        "top",
+        "targetPartial"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "DescribeControl",
+    "description": "Returns the props and binding field for a control type usable with CreateControls. Core controls are documented in the agent prompt; call this for charts, tabular grids, and installed extra controls to learn their exact props before creating them.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": [
+            "Button",
+            "Image",
+            "ToggleSwitch",
+            "TextBlock",
+            "ComboBox",
+            "TextBox",
+            "SpinBoxInput",
+            "Gauge",
+            "PageTitle",
+            "SectionTitle",
+            "TrendLineChart",
+            "BarChart",
+            "PieChart",
+            "EventGrid",
+            "AuditTrailGrid",
+            "DataGrid",
+            "Region",
+            "AccordionNavigation",
+            "Header"
+          ],
+          "description": "Control type to describe."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "DraftScreenshot",
+    "description": "Renders a layout mockup as a screenshot. Pass planned grids and controls to preview the layout BEFORE creating them; called without controls it draws the page as built, which verifies a layout. A content page is laid out at the width of the Region that shows it on Desktop.view; the reply names that width and every grid cell width, and flags controls wider than their cell and controls that overlap.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "grids": {
+          "type": "array",
+          "description": "Planned Grid containers to preview.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "gridTemplateColumns": {
+                "type": "string",
+                "description": "CSS column tracks, e.g. \"1fr 1fr\"."
+              },
+              "top": {
+                "type": "integer",
+                "description": "Vertical position in px."
+              }
+            },
+            "required": [
+              "id",
+              "gridTemplateColumns"
+            ]
+          }
+        },
+        "controls": {
+          "type": "array",
+          "description": "Planned controls to preview. Same format as CreateControls items.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "controlType": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "top": {
+                "type": "integer",
+                "description": "Top position in px. REQUIRED."
+              },
+              "left": {
+                "type": "integer"
+              },
+              "width": {
+                "type": "integer"
+              },
+              "height": {
+                "type": "integer"
+              },
+              "parent": {
+                "type": "string",
+                "description": "Grid id"
+              },
+              "gridColumn": {
+                "type": "string"
+              },
+              "gridRow": {
+                "type": "string",
+                "description": "Row line counted from 1, for multi-row grids."
+              }
+            },
+            "required": [
+              "controlType",
+              "id",
+              "top"
+            ]
+          }
+        },
+        "targetPartial": {
+          "type": "string",
+          "description": "Target page to open and edit before executing the tool, e.g. Desktop.view or Settings.content"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Width in px the page is shown at. Omit it: Desktop.view uses the designer viewport, and a content page the Region that shows it (800 when that Region is not known)."
+        },
+        "widths": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 },
+          "maxItems": 6,
+          "description": "Several widths to lay the page out at in one call, e.g. [800, 1024, 1280]: one report per width, the picture of the widest. A plan is sound only when every width reports no overlap and nothing wider than its cell; a page-level grid is never narrower than 800 px."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "ExecuteApiRequest",
+    "description": "Use this method when the user wants to access or set HMI server variables.\nYou can create and execute a complex API request.\nUse this function for queries like 'Get all active alarms', 'List events', 'Show diagnostics', etc.\nFor simple reads and writes of variables use the ReadWrite function call instead.\n",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "type": "object",
+          "properties": {
+            "requestType": {
+              "type": "string"
+            },
+            "commands": {
+              "type": "array",
+              "description": "Array of HMI Server command objects.",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "required": [
+            "commands"
+          ]
+        }
+      },
+      "required": [
+        "request"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "FindVariables",
+    "description": "Finds variable names that fit well to a users request. This should be used if the user does not provide specific variables for their query. Use a task-specific query; do not request all variables. Type information and a 'historized' tag are also returned, if available. Searched are the mapped symbols and the symbols of every installed server extension, which are named '<extension>.<symbol>' - query by the extension name to find the symbols of an extension that was just generated. If no mapped variable matches, relevant internal PLC variables are searched and a small matching set is mapped automatically. A query that is one exact path - 'PLC1.prg_HMI.refStationCtrl.In::Cmd::GetReady' below the mapped 'PLC1.prg_HMI.refStationCtrl.In', or the PLC path 'PLC1::prg_HMI::refStationCtrl::In::Cmd::GetReady' - maps that one symbol on its own (the parent mapping untouched), which a write needs where a '::' sub-path is refused. If not enough satisfactory results are returned you can try again one time with a different query. Returns the name and some type information of variables matching the query. To access the actual values for variables call ExecuteApiRequest or GetHistorizedData. For events and alarms also use ExecuteApiRequest.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Query to help find variables. Provide as much information as possible based on the users request. Add information based on the context if available, e.g. for which controls the variables will be used. Make sure to provide unique specifics that might help provide better results. Do not use broad queries such as 'all variables'.",
+          "maxLength": 4000
+        },
+        "includeUnmapped": {
+          "type": "boolean",
+          "default": false,
+          "description": "Also search for unmapped PLC variables. Only set to true if the user explicitly asks for unmapped variables or if the initial search returned no results."
+        },
+        "pageIndex": {
+          "type": "integer",
+          "default": 0,
+          "description": "Zero-based page index for paging through large result sets. Only if a result indicates more variables are available, call FindVariables again with the same query and the next pageIndex to retrieve the following page. Paging is exact for unmapped results but best-effort for ranked results, where boundaries may shift slightly between calls."
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "GenerateServerExtension",
+    "description": "Creates and activates server extension for the given prompt. Forward all relevant information by the user within the prompt. Only create extensions if the user asks for it.\nThis function can be also used to change or improve an existing extension. In this case use the same name as before and add information about what should be changed or improved in the prompt.\n",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the extension. Use the same name for follow up prompts or changes. Avoid changing the name unless a completely new extension is requested."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Prompt with information about what the extension should do.",
+          "maxLength": 4000
+        },
+        "associatedVariables": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Full variable names for the extension to use, e.g. MAIN.MyVariableThis allows the extension to use variables, if the user wants the extension to communicate with the PLC associatedVariables has to be used. You can use FindVariables to get the full variable name. Can be empty."
+          }
+        }
+      },
+      "required": [
+        "name",
+        "prompt",
+        "associatedVariables"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "GetCameraImage",
+    "description": "Captures an image from an attached camera. Call this function if the user requests to analyze or see camera images. ",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cameraIdentifier": {
+          "type": "string",
+          "description": "Variable containing the camera data that should be used. Use FindVariables to get a fitting variable."
+        }
+      },
+      "required": [
+        "cameraIdentifier"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "GetHistorizedData",
+    "description": "Get the historic data of a variable with the tag 'historized'. Only use for variables, that have the historized tag in FindVariables! Example: to get all data from today for the symbol test call { \"variable\": \"test\", \"start\": \"P1D\", \"end\": \"Latest\" }",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "variable": {
+          "type": "string",
+          "description": "Name of the variable to get the historic information, only works with variables that have the historized tag, e.g. MAIN.test {number, historized}."
+        },
+        "dataPointCount": {
+          "type": "number",
+          "default": 20,
+          "description": "The amount of data points to get"
+        },
+        "start": {
+          "type": "string",
+          "default": "First",
+          "description": "Time of the first data point to return. ISO 8601 string or \"First\", e.g. \"PT30S\" or \"PT1M\", \"First\""
+        },
+        "end": {
+          "type": "string",
+          "default": "Latest",
+          "description": "Time of the last data point to return. ISO 8601 string or \"Latest\". Examples: \"PT30S\", \"PT1M\" or \"Latest\""
+        }
+      },
+      "required": [
+        "variable"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "GetLoadedHmiInfo",
+    "description": "Gets information about the currently loaded HMI project, e.g. name, description, number of pages, controls and variables. Use this before editing existing controls or choosing navigation. The response includes optional package availability for AccordionNavigation/Header.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "targetPartial": {
+          "type": "string",
+          "description": "Target page to open and edit before executing the tool, e.g. Desktop.view or Settings.content"
+        }
+      },
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "IsViewAvailable",
+    "description": "Checks whether a content page or Desktop.view is currently open in the editor. Defaults to Desktop.view if no page is specified.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "targetPartial": {
+          "type": "string",
+          "description": "Name of the content page to check, e.g. AlarmOverview.content. Defaults to Desktop.view."
+        }
+      },
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "ListContentPages",
+    "description": "Returns all available content pages for the current HMI project.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "ReadWrite",
+    "description": "Read or write a PLC variable or function. Use this if a user asks for the value of a variable or a symbol or wants to change it.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "variable": {
+          "type": "string",
+          "description": "Name of the variable to read or write. Consider calling the \"FindVariables\" function to get the full names.Examples:\nPLC1.MAIN.myArray[0]\nPLC1.MAIN.test\nVision.Camera1"
+        },
+        "value": {
+          "type": "string",
+          "description": "Optional, new value to write or function arguments. To change a value write the new value here. This can be a simple value or a complex json object.",
+          "maxLength": 200000
+        }
+      },
+      "required": [
+        "variable"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "RemoveControls",
+    "description": "Removes controls from the specified page. Use for intentional removal, replacing a section, or moving controls to another parent/Grid cell. A control cannot be changed in place: to update one, remove it here and recreate it with CreateControls in a separate call. Removal is scoped to targetPartial.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "targetPartial": {
+          "type": "string",
+          "description": "Target page to open and edit before executing the tool, e.g. Desktop.view or Settings.content"
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Id of the item to remove. Use * to remove all controls."
+          }
+        }
+      },
+      "required": [
+        "ids"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "RunPythonCode",
+    "description": "Input a string of code to a ipython interpreter. Write the entire code in a single string. Each call will be executed in a cell so you can access results from previous cells. Variable results from ReadWrite, ExecuteRequests or GetHistorizedData calls are also available automatically. Otherwise always call ReadWrite or GetHistorizedData first to make a variable accessible in python. Python variables cannot used in other controls and can only reused in python. Make sure the notebook cell always creates output, e.g. by putting the calculated variable in the last line. Always use this for any calculations or advanced processing, comparisons or math questions. Also use this to draw plots using matplotlib.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Python code to run in the current cell. Always add all necessary imports. Always prefer using python variables from previous code blocks instead of creating new ones.",
+          "maxLength": 200000
+        },
+        "associatedVariables": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Python variable names used in the generated python code. This allows the code request to use variables. Make sure to read the variables using ReadWrite first. Use this if you want the request to use specific variables, e.g. PLC_MAIN_MyVariable. Python variables from previous python code blocks can be used. Can be empty."
+          }
+        },
+        "task": {
+          "type": "string",
+          "description": "A short description of the current task, e.g. 'Calculating the average'.",
+          "maxLength": 4000
+        },
+        "analytics": {
+          "type": "boolean",
+          "description": "Set to true for complex workloads involving data analysis. This enables data analytics capabilities in the python environment. "
+        }
+      },
+      "required": [
+        "code",
+        "associatedVariables",
+        "task",
+        "analytics"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "ShowContentPage",
+    "description": "Opens a content page, a .view or Desktop.view in the editor. CreateControls, CreateGrid and RemoveControls open their page themselves, so only call this when the user asks to open one. Defaults to Desktop.view if no page is specified. Use this when the user says 'show the current page', 'open the page', or 'edit the current content page'.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "targetPartial": {
+          "type": "string",
+          "description": "Name of the content page to show, e.g. AlarmOverview.content. Defaults to Desktop.view."
+        }
+      },
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "CreateProject",
+    "description": "Creates a TwinCAT HMI project with the HMI engineering's own New Project, in the Visual Studio or XAE Shell this server runs under, else any running one: <location>/<name>/<name>.hmiproj, into the open solution when it has one, restored and opened in the designer. Framework projects cannot be created yet. With no Visual Studio running one is started, and the reply asks to call again; in the TwinCAT IDE the reply names its own createProject tool to use instead.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "template": {
+          "type": "string",
+          "enum": [
+            "TwinCAT HMI Project"
+          ],
+          "description": "The project template."
+        },
+        "name": {
+          "type": "string",
+          "description": "Project name, also its folder and file name, e.g. Demo."
+        },
+        "location": {
+          "type": "string",
+          "description": "Absolute local directory the project folder is created in (a drive path on Windows); network shares are refused. Omit it unless the user names a folder. With a saved solution open, Visual Studio puts it into that solution's folder whatever is given here, as its New Project does; the reply says so. A Visual Studio without a saved solution needs a location."
+        }
+      },
+      "required": [
+        "template",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "NuGetPackage",
+    "description": "Manages the NuGet packages of a TwinCAT HMI project, as the IDE's NuGet Package Manager does. action List shows what a project uses, with versions; Search what exists on the Beckhoff offline folder and nuget.org (Beckhoff.TwinCAT.HMI* packages, newest versions, descriptions, license links; without a query it lists them all, as it does for a query nothing matches); Install adds a package or moves an installed one to another version; Uninstall removes one. When the engineering this server is attached to holds the project, it makes the change with its own NuGet and restores; with no IDE holding it, packages.config or the project file is edited and the engineering restores when it opens the project. Installing accepts the package's license and uninstalling removes it: only call those after the user confirmed the package and version.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "List",
+            "Search",
+            "Install",
+            "Uninstall"
+          ]
+        },
+        "projectFile": {
+          "type": "string",
+          "description": "Absolute path of the .hmiproj or .hmiextproj; every action but Search needs it."
+        },
+        "packageId": {
+          "type": "string",
+          "description": "Install, Uninstall: the package id exactly as Search or List lists it."
+        },
+        "version": {
+          "type": "string",
+          "description": "Install: the exact version, e.g. 14.4.12."
+        },
+        "query": {
+          "type": "string",
+          "description": "Search: words of the package, e.g. charts or ResponsiveNavigation.",
+          "maxLength": 4000
+        },
+        "includePrerelease": {
+          "type": "boolean",
+          "description": "Search: include prerelease versions. Default false.",
+          "default": false
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiMainMcpServer",
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "ActivateExtension",
+    "description": "Activate the given extension and wait until it is initialized. Always call this function after generating an extension. A first start runs pip and can outlast one call: when the reply says the extension is still starting, call it again. On failure the reply carries the server and pip output.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "extensionName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "extensionName"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiPythonExtensionGeneratorAgent",
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "ListCreatedVariables",
+    "description": "List all created variables in the HMI project by the generated extension. Always use this function if a user wants to generate an HMI for an extension or retrieve its variables.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "owner": "TcHmiPythonExtensionGeneratorAgent",
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "StoreExtensionConfig",
+    "description": "Store the extension config. This file contains runtime symbols and their json schema. Increment the configVersion whenever you change any file. Always call this function after generating an extension.\n",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "extensionName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "extensionName",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiPythonExtensionGeneratorAgent",
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "StoreExtensionSchema",
+    "description": "Store the extension schema. This file contains a list of properties that can be used to configure the extensions, for example timeouts or API keys. Always call this function after generating an extension.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "extensionName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "extensionName",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiPythonExtensionGeneratorAgent",
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "StorePythonCode",
+    "description": "Store a python code file.\n",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "fileName": {
+          "type": "string"
+        },
+        "extensionName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "extensionName",
+        "fileName",
+        "code"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiPythonExtensionGeneratorAgent",
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "StoreRequirements",
+    "description": "Store the requirements.txt. The Beckhoff packages are added, pinned to the versions installed on this machine, and websockets unpinned; list only the extra packages, pinned with ==, and every package they depend on (the server installs with --no-deps). Never write --hash lines: they are refused, and one hash puts pip into hash-checking mode for every line.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "extensionName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "extensionName",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiPythonExtensionGeneratorAgent",
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "CreateFilterExpression",
+    "description": "Compose a filter expression for a specific task.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "type": "string",
+          "description": "Explain what the filter should do. If you are not filtering events, explain what your data looks like.",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "task"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiServerAgent",
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "CreateRequestToCreateOrChangeAlarm",
+    "description": "Use this method to create the protocol request to create, change, or disable alarms in the alarm extension. The request writes the symbol's whole entry, so when that symbol - for a struct member A::B, its struct A - already has alarms, read TcHmiAlarm.Config::alarmSymbols::<key> first and write them together.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "describe what the alarm in one variable name, e.g. EMERGENCY_BREAK_ACTIVE"
+        },
+        "symbol": {
+          "type": "string",
+          "description": "A PLC variable, e.g. MAIN.test. A struct member (A::B) is keyed by its struct A, with the member as the condition's path."
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "severity": {
+          "type": "number",
+          "enum": [
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "Diagnostics = -1, Verbose = 0, tInfo = 1, Warning = 2, Error =  3, Critical = 4"
+        },
+        "condition": {
+          "type": "string",
+          "description": "{value} <comparator> <value> (==, !=, <, <=, >, >=), joined by && or ||: e.g. {value} == true, or {value} > 10 && {value} < 20. It becomes the server's filter array.",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "name",
+        "symbol",
+        "severity",
+        "condition"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiServerAgent",
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "CreateRequestToCreateOrChangeAuditTrail",
+    "description": "Use this method to create the protocol request to create, change, disable or delete audit trail settings.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "description": "A PLC variable, e.g. MAIN.test"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "commentRequired": {
+          "type": "boolean",
+          "description": "Defines if the user should leave a comment before writing the symbol."
+        },
+        "delete": {
+          "type": "boolean",
+          "description": "True, if the audit trail for the symbol should be deleted"
+        }
+      },
+      "required": [
+        "symbol"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiServerAgent",
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "CreateRequestToRemoveAlarm",
+    "description": "Use this method to create the protocol request to delete alarms in the alarm extension.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "description": "A PLC variable, e.g. MAIN.test"
+        }
+      },
+      "required": [
+        "symbol"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiServerAgent",
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "CreateRequestToRemoveAuditTrail",
+    "description": "Use this method to create the protocol request to delete audit trail symbols.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "description": "A PLC variable, e.g. MAIN.test"
+        }
+      },
+      "required": [
+        "symbol"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiServerAgent",
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "GetExtensionDocumentation",
+    "description": "Get reference information for an HMI server extension (domain). Returns the published documentation when available, otherwise the extension's static symbol list (functions and config it provides). Call this before working with an unfamiliar extension.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "description": "The extension domain name, e.g. ADS, TcHmiAlarm, TcHmiSrv."
+        }
+      },
+      "required": [
+        "domain"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiServerAgent",
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "GetServerConfigProperty",
+    "description": "Find a config property for a given query and return its full path, schema, and current runtime value in one call. Use this to read or inspect any HMI server config section (e.g. endpoints, users, extensions).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "default": "TcHmiSrv"
+        },
+        "query": {
+          "type": "string",
+          "description": "Describe the config property you are looking for.",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "domain",
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "owner": "TcHmiServerAgent",
+    "annotations": {
+      "readOnlyHint": true
+    }
+  }
+]

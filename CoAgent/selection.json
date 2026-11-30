@@ -1,0 +1,395 @@
+{
+  "items": {
+    "orchestrator:agents\\plc\\orchestrator.md": {
+      "import": true,
+      "kind": "orchestrator",
+      "name": "Orchestrator Agent",
+      "state": "imported"
+    },
+    "hmi-agent:hmi\\agents\\server-agent\\Agents.md": {
+      "import": true,
+      "kind": "hmi-agent",
+      "name": "server-agent\\Agents.md",
+      "state": "imported"
+    },
+    "skill:agents\\plc\\skills\\plc-fb-lifecycle\\SKILL.md": {
+      "import": true,
+      "kind": "skill",
+      "name": "plc-fb-lifecycle",
+      "state": "imported"
+    },
+    "skill:agents\\plc\\skills\\plc-task-data-sharing\\SKILL.md": {
+      "import": true,
+      "kind": "skill",
+      "name": "plc-task-data-sharing",
+      "state": "imported"
+    },
+    "hmi-resource:hmi\\resources\\control-catalog.json": {
+      "import": true,
+      "kind": "hmi-resource",
+      "name": "control-catalog.json",
+      "state": "imported"
+    },
+    "hmi-resource:hmi\\resources\\tools.json": {
+      "import": true,
+      "kind": "hmi-resource",
+      "name": "tools.json",
+      "state": "imported"
+    },
+    "hmi-agent:hmi\\agents\\Agents.md": {
+      "import": true,
+      "kind": "hmi-agent",
+      "name": "Agents.md",
+      "state": "imported"
+    },
+    "skill:agents\\plc\\skills\\plc-dynamic-memory\\SKILL.md": {
+      "import": true,
+      "kind": "skill",
+      "name": "plc-dynamic-memory",
+      "state": "imported"
+    },
+    "mcp-server:mcp\\hmi.json": {
+      "import": false,
+      "kind": "mcp-server",
+      "name": "hmi",
+      "state": "deselected"
+    },
+    "agent:agents\\plc\\explorer.md": {
+      "import": true,
+      "kind": "agent",
+      "name": "PLC Explorer Agent",
+      "state": "imported"
+    },
+    "agent:agents\\plc\\iomapper.md": {
+      "import": true,
+      "kind": "agent",
+      "name": "PLC IO Mapper Agent",
+      "state": "imported"
+    },
+    "hmi-agent:hmi\\agents\\extension-generator\\Agents.md": {
+      "import": true,
+      "kind": "hmi-agent",
+      "name": "extension-generator\\Agents.md",
+      "state": "imported"
+    },
+    "hmi-host:hmi\\host-agents\\theia\\agents\\twincat-tchmi-javascript\\agent.md": {
+      "import": false,
+      "kind": "hmi-host",
+      "name": "theia\\agents\\twincat-tchmi-javascript\\agent.md",
+      "state": "new"
+    },
+    "hmi-host:hmi\\host-agents\\theia\\agents\\twincat-tchmi-serveragent\\agent.md": {
+      "import": false,
+      "kind": "hmi-host",
+      "name": "theia\\agents\\twincat-tchmi-serveragent\\agent.md",
+      "state": "new"
+    },
+    "skill:agents\\plc\\skills\\library-lookup\\SKILL.md": {
+      "import": true,
+      "kind": "skill",
+      "name": "library-lookup",
+      "state": "imported"
+    },
+    "mcp-server:mcp\\TcCoAgentWorkbench.json": {
+      "import": true,
+      "kind": "mcp-server",
+      "name": "TcCoAgentWorkbench",
+      "state": "imported"
+    },
+    "hmi-resource:hmi\\resources\\registration.json": {
+      "import": true,
+      "kind": "hmi-resource",
+      "name": "registration.json",
+      "state": "imported"
+    },
+    "skill:agents\\plc\\skills\\build-diagnostics\\SKILL.md": {
+      "import": true,
+      "kind": "skill",
+      "name": "build-diagnostics",
+      "state": "imported"
+    },
+    "agent:agents\\plc\\refactor.md": {
+      "import": true,
+      "kind": "agent",
+      "name": "PLC Refactor Agent",
+      "state": "imported"
+    },
+    "hmi-agent:hmi\\agents\\javascript-agent\\Agents.md": {
+      "import": true,
+      "kind": "hmi-agent",
+      "name": "javascript-agent\\Agents.md",
+      "state": "imported"
+    },
+    "skill:agents\\plc\\skills\\plc-references-and-parameters\\SKILL.md": {
+      "import": true,
+      "kind": "skill",
+      "name": "plc-references-and-parameters",
+      "state": "imported"
+    },
+    "hmi-host:hmi\\host-agents\\claude\\tchmi-serveragent.md": {
+      "import": true,
+      "kind": "hmi-host",
+      "name": "claude\\tchmi-serveragent.md",
+      "state": "imported"
+    },
+    "hmi-host-skill:hmi\\host-skills\\copilot\\tchmi-javascript\\SKILL.md": {
+      "import": true,
+      "kind": "hmi-host-skill",
+      "name": "copilot\\tchmi-javascript\\SKILL.md",
+      "state": "imported"
+    },
+    "agent:agents\\plc\\reviewer.md": {
+      "import": true,
+      "kind": "agent",
+      "name": "PLC Reviewer Agent",
+      "state": "imported"
+    },
+    "skill:agents\\plc\\skills\\plc-remanent-state\\SKILL.md": {
+      "import": true,
+      "kind": "skill",
+      "name": "plc-remanent-state",
+      "state": "imported"
+    },
+    "hmi-host:hmi\\host-agents\\copilot\\tchmi.agent.md": {
+      "import": true,
+      "kind": "hmi-host",
+      "name": "copilot\\tchmi.agent.md",
+      "state": "imported"
+    },
+    "skill:agents\\plc\\skills\\plc-library-selection\\SKILL.md": {
+      "import": true,
+      "kind": "skill",
+      "name": "plc-library-selection",
+      "state": "imported"
+    },
+    "hmi-host-skill:hmi\\host-skills\\copilot\\tchmi-extensiongenerator\\SKILL.md": {
+      "import": true,
+      "kind": "hmi-host-skill",
+      "name": "copilot\\tchmi-extensiongenerator\\SKILL.md",
+      "state": "imported"
+    },
+    "agent:agents\\learn.md": {
+      "import": true,
+      "kind": "agent",
+      "name": "Learn Agent",
+      "state": "imported"
+    },
+    "skill:agents\\plc\\skills\\plc-arrays-and-strings\\SKILL.md": {
+      "import": true,
+      "kind": "skill",
+      "name": "plc-arrays-and-strings",
+      "state": "imported"
+    },
+    "skill:agents\\plc\\skills\\plc-oop-design\\SKILL.md": {
+      "import": true,
+      "kind": "skill",
+      "name": "plc-oop-design",
+      "state": "imported"
+    },
+    "hmi-host:hmi\\host-agents\\claude\\tchmi-extensiongenerator.md": {
+      "import": true,
+      "kind": "hmi-host",
+      "name": "claude\\tchmi-extensiongenerator.md",
+      "state": "imported"
+    },
+    "skill:agents\\plc\\skills\\plc-asynchronous-library-calls\\SKILL.md": {
+      "import": true,
+      "kind": "skill",
+      "name": "plc-asynchronous-library-calls",
+      "state": "imported"
+    },
+    "skill:agents\\plc\\skills\\st-expression-semantics\\SKILL.md": {
+      "import": true,
+      "kind": "skill",
+      "name": "st-expression-semantics",
+      "state": "imported"
+    },
+    "mcp-server:mcp\\infosys-search.json": {
+      "import": true,
+      "kind": "mcp-server",
+      "name": "infosys-search",
+      "state": "imported"
+    },
+    "mcp-server:mcp\\TcCoAgentAds.json": {
+      "import": true,
+      "kind": "mcp-server",
+      "name": "TcCoAgentAds",
+      "state": "imported"
+    },
+    "hmi-host:hmi\\host-agents\\theia\\agents\\twincat-tchmi\\agent.md": {
+      "import": false,
+      "kind": "hmi-host",
+      "name": "theia\\agents\\twincat-tchmi\\agent.md",
+      "state": "new"
+    },
+    "skill:agents\\plc\\skills\\structured-text-layout\\SKILL.md": {
+      "import": true,
+      "kind": "skill",
+      "name": "structured-text-layout",
+      "state": "imported"
+    },
+    "hmi-resource:hmi\\resources\\extension-api.json": {
+      "import": true,
+      "kind": "hmi-resource",
+      "name": "extension-api.json",
+      "state": "imported"
+    },
+    "agent:agents\\plc\\coder-fs.md": {
+      "import": true,
+      "kind": "agent",
+      "name": "PLC Coder FS Agent",
+      "state": "imported"
+    },
+    "hmi-host:hmi\\host-agents\\theia\\agents\\twincat-tchmi-extensiongenerator\\agent.md": {
+      "import": false,
+      "kind": "hmi-host",
+      "name": "theia\\agents\\twincat-tchmi-extensiongenerator\\agent.md",
+      "state": "new"
+    },
+    "hmi-host-skill:hmi\\host-skills\\copilot\\tchmi-serveragent\\SKILL.md": {
+      "import": true,
+      "kind": "hmi-host-skill",
+      "name": "copilot\\tchmi-serveragent\\SKILL.md",
+      "state": "imported"
+    },
+    "agent:agents\\plc\\docs-researcher.md": {
+      "import": true,
+      "kind": "agent",
+      "name": "PLC Docs Researcher Agent",
+      "state": "imported"
+    },
+    "mcp-server:mcp\\tc-rag-server.json": {
+      "import": true,
+      "kind": "mcp-server",
+      "name": "tc-rag-server",
+      "state": "imported"
+    },
+    "hmi-host:hmi\\host-agents\\claude\\tchmi.md": {
+      "import": true,
+      "kind": "hmi-host",
+      "name": "claude\\tchmi.md",
+      "state": "imported"
+    },
+    "hmi-host:hmi\\host-agents\\claude\\tchmi-javascript.md": {
+      "import": true,
+      "kind": "hmi-host",
+      "name": "claude\\tchmi-javascript.md",
+      "state": "imported"
+    },
+    "mcp-server:mcp\\TcTestClientMCPServer.json": {
+      "import": true,
+      "kind": "mcp-server",
+      "name": "TcTestClientMCPServer",
+      "state": "imported"
+    },
+    "mcp-server:mcp\\MTP-MCP-Server.json": {
+      "import": false,
+      "kind": "mcp-server",
+      "name": "MTP-MCP-Server",
+      "state": "new"
+    },
+    "guidance:guidance\\CoAgentSearch\\agents.md": {
+      "import": true,
+      "kind": "guidance",
+      "name": "CoAgent Search (FS Explorer)",
+      "state": "imported"
+    },
+    "mcp-config:mcp-config\\CoAgentSearch\\mcp.json": {
+      "import": true,
+      "kind": "mcp-config",
+      "name": "CoAgentSearch\\mcp.json",
+      "state": "imported"
+    },
+    "guidance:guidance\\MTP-MCP-Server\\agents.md": {
+      "import": false,
+      "kind": "guidance",
+      "name": "TwinCAT MTP Engineering",
+      "state": "new"
+    },
+    "mcp-config:mcp-config\\MTP-MCP-Server\\mcp.json": {
+      "import": false,
+      "kind": "mcp-config",
+      "name": "MTP-MCP-Server\\mcp.json",
+      "state": "new"
+    },
+    "guidance:guidance\\TcCoAgentAds\\agents.md": {
+      "import": true,
+      "kind": "guidance",
+      "name": "TwinCAT ADS Agent",
+      "state": "imported"
+    },
+    "mcp-config:mcp-config\\TcCoAgentAds\\mcp.json": {
+      "import": true,
+      "kind": "mcp-config",
+      "name": "TcCoAgentAds\\mcp.json",
+      "state": "imported"
+    },
+    "guidance:guidance\\TcCoAgentAds\\deviceManager\\agents.md": {
+      "import": true,
+      "kind": "guidance",
+      "name": "ADS Device Manager Agent",
+      "state": "imported"
+    },
+    "guidance:guidance\\TcCoAgentAds\\fileAccess\\agents.md": {
+      "import": true,
+      "kind": "guidance",
+      "name": "ADS File Access Agent",
+      "state": "imported"
+    },
+    "guidance:guidance\\TcCoAgentAds\\routeHandling\\agents.md": {
+      "import": true,
+      "kind": "guidance",
+      "name": "ADS Route Handling Agent",
+      "state": "imported"
+    },
+    "guidance:guidance\\TcCoAgentAds\\symbolExplorer\\agents.md": {
+      "import": true,
+      "kind": "guidance",
+      "name": "ADS Symbol Explorer Agent",
+      "state": "imported"
+    },
+    "guidance:guidance\\TcCoAgentAds\\symbolWriter\\agents.md": {
+      "import": true,
+      "kind": "guidance",
+      "name": "ADS Symbol Writer Agent",
+      "state": "imported"
+    },
+    "guidance:guidance\\TcCoAgentAds\\targetInspector\\agents.md": {
+      "import": true,
+      "kind": "guidance",
+      "name": "ADS Target Inspector Agent",
+      "state": "imported"
+    },
+    "guidance:guidance\\TcCoAgentWorkbench\\agents.md": {
+      "import": true,
+      "kind": "guidance",
+      "name": "TwinCAT System Manager",
+      "state": "imported"
+    },
+    "mcp-config:mcp-config\\TcCoAgentWorkbench\\mcp.json": {
+      "import": true,
+      "kind": "mcp-config",
+      "name": "TcCoAgentWorkbench\\mcp.json",
+      "state": "imported"
+    },
+    "guidance:guidance\\TcRagServer\\agents.md": {
+      "import": true,
+      "kind": "guidance",
+      "name": "TwinCAT RAG Server",
+      "state": "imported"
+    },
+    "guidance:guidance\\TcTestClientMCPServer\\agents.md": {
+      "import": true,
+      "kind": "guidance",
+      "name": "PLC Test Framework Agent",
+      "state": "imported"
+    },
+    "mcp-config:mcp-config\\TcTestClientMCPServer\\mcp.json": {
+      "import": true,
+      "kind": "mcp-config",
+      "name": "TcTestClientMCPServer\\mcp.json",
+      "state": "imported"
+    }
+  },
+  "firstRunPrompted": false
+}

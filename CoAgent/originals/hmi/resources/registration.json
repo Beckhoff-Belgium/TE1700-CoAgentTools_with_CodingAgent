@@ -1,0 +1,87 @@
+{
+  "serverName": "hmi",
+  "legacyNames": [
+    "hmi-main",
+    "hmi-serveragent",
+    "hmi-pythonextension",
+    "hmi-HMI-main",
+    "hmi-HMI-config",
+    "hmi-HMI-python-extension",
+    "hmi-designer",
+    "hmi-server",
+    "hmi-extension",
+    "hmi-mcp",
+    "hmi-extension-generator",
+    "HMI-Designer",
+    "HMI-Server",
+    "HMI-ExtensionGenerator"
+  ],
+  "globalSkills": [
+    "hmi-mcp-setup",
+    "tchmi-design"
+  ],
+  "staleSkills": [
+    "tchmi-javascript",
+    "tchmi-serveragent",
+    "tchmi-extensiongenerator"
+  ],
+  "staleAgents": [
+    "tchmi",
+    "tchmi-javascript",
+    "tchmi-serveragent",
+    "tchmi-extensiongenerator"
+  ],
+  "timeoutSeconds": 120,
+  "hosts": {
+    "coagent": {
+      "key": "mcpServers",
+      "fields": [
+        "type",
+        "command",
+        "args",
+        "timeout_in_seconds",
+        "mcp_config"
+      ]
+    },
+    "copilot": {
+      "key": "servers",
+      "fields": [
+        "type",
+        "command",
+        "args"
+      ]
+    },
+    "vscode": {
+      "key": "servers",
+      "fields": [
+        "type",
+        "command",
+        "args"
+      ]
+    },
+    "claude": {
+      "key": "mcpServers",
+      "fields": [
+        "type",
+        "command",
+        "args"
+      ]
+    },
+    "theia": {
+      "key": "ai-features.mcp.mcpServers",
+      "fields": [
+        "command",
+        "args"
+      ],
+      "dialect": "coagent"
+    }
+  },
+  "mcpConfig": {
+    "continue_generating": true,
+    "dynamic_prompts": true,
+    "llm_options": {
+      "parallel_tool_calls": false,
+      "temperature": 1
+    }
+  }
+}

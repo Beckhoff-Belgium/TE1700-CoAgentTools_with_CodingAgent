@@ -1,0 +1,85 @@
+{
+  "_comment": "Discovery roots for the TE1700 CoAgent install. Edit paths here if TwinCAT is installed elsewhere. Environment variables are expanded.",
+  "functionsRoot": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent",
+  "addonsRoot": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons",
+  "agentsRoot": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\Functions\\TwinCAT-CoAgent\\python\\data\\agents",
+  "hmiRoot": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI",
+  "guidanceRoot": "%ProgramData%\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons",
+  "guidanceExclude": ["BA-CoAgent-Coding", "plc", "InfosysDocs", "index", "logs", "databases"],
+  "guidanceExcludeNote": "plc\\*\\agents.md are byte-identical to python\\data\\agents\\plc\\*.md (checked by hash); BA-CoAgent-Coding is unrelated to this project (user decision).",
+  "defaultOff": ["MTP-MCP-Server", "TcTestClientMCPServer"],
+  "defaultOffNote": "Items matching these names are listed but preselected as import=false.",
+  "baselineTag": "toolkit-baseline",
+  "toolkitPaths": ["CoAgent/lib", "CoAgent/Invoke-CoAgent.ps1", "CoAgent/Revert-CoAgent.ps1", "CoAgent/sources.json", "CoAgent/toolcatalog.json", "CoAgent/skills", "docs/coagent"],
+  "importExclude": [".git/*", ".claude/*", "*/.claude/*", ".github/agents/*", ".github/skills/*", ".github/prompts/*", ".github/instructions/*", ".github/copilot-instructions.md", ".mcp.json", ".vscode/mcp.json", "AGENTS.md", "CLAUDE.md", "GEMINI.md", ".copilot/*", ".cursor/*", ".coagent/*", "*/.coagent/*", "CoAgent/*", "docs/coagent/*", ".vs/*", "*/.vs/*"],
+  "importNoise": ["*/_Libraries/*", "*/_CompileInfo/*", "*.tmc", "*.tmcRefac", "*LineIDs.dbg", "*debug.log", "*.bak", "*.suo", "*.user"],
+  "importNoiseNote": "importNoise only applies when the source is not a git repo; for a git repo the source's own .gitignore decides.",
+  "importProtected": [".gitignore", ".gitattributes", "Source/.gitignore", "CoAgent/*", "docs/coagent/*", "AGENTS.md", "CLAUDE.md", ".claude/*", ".mcp.json"],
+  "referenceClaudeAgents": "%USERPROFILE%\\.claude\\agents",
+  "referenceClaudeSkills": "%USERPROFILE%\\.claude\\skills",
+  "mcpServers": {
+    "TcCoAgentWorkbench": {
+      "detect": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\TcCoAgentWorkbench\\package\\mcp-workbench.js",
+      "vendorConfig": "%ProgramData%\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcCoAgentWorkbench\\mcp.json",
+      "vendorKey": "sysman-mcp",
+      "command": "node",
+      "args": ["%DETECT%"],
+      "status": "verified-by-test",
+      "note": "Fallback if the vendor mcp.json is missing. Tool calls need TwinCAT XAE running with a project open."
+    },
+    "infosys-search": {
+      "detect": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\CoAgentSearch\\.venv\\Scripts\\ba-filesearch-mcp.exe",
+      "vendorConfig": "%ProgramData%\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\CoAgentSearch\\mcp.json",
+      "vendorKey": "ba-filesearch-mcp",
+      "command": "%DETECT%",
+      "args": [],
+      "status": "verified-by-test",
+      "note": "Fallback if the vendor mcp.json is missing. The .exe with empty args answered documentation lookups in a smoke test."
+    },
+    "TcCoAgentAds": {
+      "detect": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\TcCoAgentAds\\TwinCAT.Ads.McpServer.exe",
+      "vendorConfig": "%ProgramData%\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcCoAgentAds\\mcp.json",
+      "vendorKey": "twincat-ads",
+      "command": "%DETECT%",
+      "args": [],
+      "status": "unverified",
+      "note": "Fallback if the vendor mcp.json is missing (no args)."
+    },
+    "tc-rag-server": {
+      "detect": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\TcRagServer\\ragserver-venv\\Scripts\\python.exe",
+      "command": "%DETECT%",
+      "args": ["%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\TcRagServer\\tc-rag-server\\tc_rag_server\\server.py"],
+      "env": {
+        "TC_RAG_SERVER_PATH": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\TcRagServer\\tc-rag-server\\tc_rag_server",
+        "TC_RAG_SERVER_PD_PATH": "%ProgramData%\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcRagServer"
+      },
+      "status": "connects-no-tools",
+      "note": "No vendor mcp.json exists; command, args and env come from postinstall\\mcp_register.ps1. Connects in Claude Code but exposed no tools in the last test (databases folder under ProgramData is empty; cause unconfirmed)."
+    },
+    "hmi": {
+      "detect": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\dist\\src\\server.js",
+      "command": "node",
+      "args": ["%DETECT%"],
+      "status": "verified-from-package-json",
+      "note": "HMI package.json script 'serve' is 'node dist/src/server.js'. Normally registered at user scope by the hmi-mcp-setup skill; deselected for this project to avoid a conflicting duplicate."
+    },
+    "TcTestClientMCPServer": {
+      "detect": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\Functions\\TF1140-TestFramework\\McpServer\\TcTestClientMcpServer.exe",
+      "vendorConfig": "%ProgramData%\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcTestClientMCPServer\\mcp.json",
+      "vendorKey": "TcTestClientMCPServer",
+      "command": "%DETECT%",
+      "args": [],
+      "status": "unverified",
+      "note": "TF1140 test framework server; command from the vendor mcp.json."
+    },
+    "MTP-MCP-Server": {
+      "detect": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\Functions\\TE8400-MTP-Engineering\\TwinCAT.MTP.McpServer.exe",
+      "vendorConfig": "%ProgramData%\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\MTP-MCP-Server\\mcp.json",
+      "vendorKey": "MTP-MCP-Server",
+      "command": "%DETECT%",
+      "args": [],
+      "status": "unverified",
+      "note": "TE8400 MTP engineering server; command from the vendor mcp.json."
+    }
+  }
+}
