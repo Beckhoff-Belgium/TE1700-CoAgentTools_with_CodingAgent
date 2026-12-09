@@ -6,7 +6,7 @@
 # To keep it out of an online repo, uncomment the next two lines.
 #/CoAgent/
 #/docs/coagent/
-# Root entry points (managed by the coagent-sync skill)
+# Root entry points (managed by the kit-sync skill)
 #/AGENTS.md
 #/CLAUDE.md
 #/.mcp.json

@@ -87,7 +87,25 @@ function Find-CoAgentItems {
                 $items.Add((New-Item2 'guidance' "guidance:guidance\$rel" $nm "guidance\$rel" $_.FullName (Get-Sha $_.FullName) `
                     $fm.meta['description'] (Get-ToolList $fm.meta['tools']) @{ folder = $rel }))
             } else {
-                $items.Add((New-Item2 'mcp-config' "mcp-config:mcp-config\$rel" $rel "mcp-config\$rel" $_.FullName (Get-Sha $_.FullName) '' @() @{ folder = $rel }))
+                # Vendor mcp.json: not copied. Every server it defines that sources.json does not already cover becomes an
+                # mcp-server item, so whatever is installed on the machine running the sync is offered (nothing machine-specific is kept in the repo).
+                $v = Read-Json $_.FullName
+                $defs = if ($v -and $v.ContainsKey('mcpServers')) { $v['mcpServers'] } else { $v }
+                if ($defs) { foreach ($key in @($defs.Keys)) {
+                    $e = $defs[$key]
+                    if ($e -isnot [System.Collections.IDictionary] -or -not $e['command']) { continue }
+                    if (@($s.mcpServers.Keys | Where-Object { $_ -eq $key -or $s.mcpServers[$_].vendorKey -eq $key }).Count) { continue }
+                    $nm = if ($script:ServerAlias -and $script:ServerAlias.ContainsKey($key)) { $script:ServerAlias[$key] } else { $key }
+                    $cmd = [string]$e['command']
+                    $isPath = $cmd -match '[\\/]'
+                    $fnd = if ($isPath) { Test-Path -LiteralPath $cmd } else { [bool](Get-Command $cmd -ErrorAction SilentlyContinue) }
+                    $def = [ordered]@{ name = $nm; command = $cmd; args = $(if ($e['args']) { @($e['args']) } else { @() }); detect = $(if ($isPath) { $cmd } else { '' })
+                        status = 'vendor-config'; note = "Auto-discovered from vendor mcp.json ($rel, key '$key'); not yet tested here."; source = "vendor mcp.json ($key)" }
+                    if ($e['env'] -and $e['env'].Count) { $def['env'] = $e['env'] }
+                    if ($e['cwd']) { $def['cwd'] = $e['cwd'] }
+                    $items.Add((New-Item2 'mcp-server' "mcp-server:mcp\$nm.json" $nm "mcp\$nm.json" '' (Get-ShaOfText ($def | ConvertTo-Json -Depth 5)) $def.note @() `
+                        @{ found = $fnd; definition = $def; status = 'vendor-config' }))
+                } }
             }
         }
     }

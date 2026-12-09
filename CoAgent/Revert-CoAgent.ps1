@@ -1,6 +1,6 @@
 #requires -Version 7
 <#
-.SYNOPSIS  Restore the repo (toolkit tooling only, or everything with -Full) to the git tag 'toolkit-baseline'.
+.SYNOPSIS  Restore the repo (toolkit tooling only, or everything with -Full) to the baseline: a git tag the user sets (default 'toolkit-baseline').
 .DESCRIPTION
   Self-contained on purpose: it does not load anything from CoAgent\lib, so it still runs when the tooling
   was damaged during testing. Without -Yes it only previews. Needs git.

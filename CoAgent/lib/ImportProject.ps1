@@ -79,5 +79,5 @@ function Invoke-ImportProject([string]$From, [switch]$Yes, [switch]$Force) {
         Copy-Item -LiteralPath (Join-Path $r.src $p.from) -Destination $dst -Force; $n++
     }
     "$n file(s) copied."
-    'Next: review README.md and the project section of AGENTS.md, then run the coagent-sync steps (Report, Select, Import, Link) if the toolkit should be refreshed.'
+    'Next: review README.md and the project section of AGENTS.md, then run the kit-sync steps (Report, Select, Import, Link) if the toolkit should be refreshed.'
 }

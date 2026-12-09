@@ -7,8 +7,8 @@
   "guidanceRoot": "%ProgramData%\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons",
   "guidanceExclude": ["BA-CoAgent-Coding", "plc", "InfosysDocs", "index", "logs", "databases"],
   "guidanceExcludeNote": "plc\\*\\agents.md are byte-identical to python\\data\\agents\\plc\\*.md (checked by hash); BA-CoAgent-Coding is unrelated to this project (user decision).",
-  "defaultOff": ["MTP-MCP-Server", "TcTestClientMCPServer"],
-  "defaultOffNote": "Items matching these names are listed but preselected as import=false.",
+  "defaultOff": ["MTP-MCP-Server", "mcp\\hmi.json"],
+  "defaultOffNote": "Items matching these names are listed but preselected as import=false (matched against item name and dest). mcp\\hmi.json: the hmi-mcp-setup skill normally registers the HMI server at user scope, so a second registration here would conflict.",
   "baselineTag": "toolkit-baseline",
   "toolkitPaths": ["CoAgent/lib", "CoAgent/Invoke-CoAgent.ps1", "CoAgent/Revert-CoAgent.ps1", "CoAgent/sources.json", "CoAgent/toolcatalog.json", "CoAgent/skills", "docs/coagent"],
   "importExclude": [".git/*", ".claude/*", "*/.claude/*", ".github/agents/*", ".github/skills/*", ".github/prompts/*", ".github/instructions/*", ".github/copilot-instructions.md", ".mcp.json", ".vscode/mcp.json", "AGENTS.md", "CLAUDE.md", "GEMINI.md", ".copilot/*", ".cursor/*", ".coagent/*", "*/.coagent/*", "CoAgent/*", "docs/coagent/*", ".vs/*", "*/.vs/*"],
@@ -56,13 +56,6 @@
       "status": "connects-no-tools",
       "note": "No vendor mcp.json exists; command, args and env come from postinstall\\mcp_register.ps1. Connects in Claude Code but exposed no tools in the last test (databases folder under ProgramData is empty; cause unconfirmed)."
     },
-    "hmi": {
-      "detect": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\HMI\\dist\\src\\server.js",
-      "command": "node",
-      "args": ["%DETECT%"],
-      "status": "verified-from-package-json",
-      "note": "HMI package.json script 'serve' is 'node dist/src/server.js'. Normally registered at user scope by the hmi-mcp-setup skill; deselected for this project to avoid a conflicting duplicate."
-    },
     "TcTestClientMCPServer": {
       "detect": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\Functions\\TF1140-TestFramework\\McpServer\\TcTestClientMcpServer.exe",
       "vendorConfig": "%ProgramData%\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcTestClientMCPServer\\mcp.json",
@@ -70,7 +63,7 @@
       "command": "%DETECT%",
       "args": [],
       "status": "unverified",
-      "note": "TF1140 test framework server; command from the vendor mcp.json."
+      "note": "TF1140 test framework server; command from the vendor mcp.json. Not installed with TE1700 by default; only found when TF1140 is installed."
     },
     "MTP-MCP-Server": {
       "detect": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\Functions\\TE8400-MTP-Engineering\\TwinCAT.MTP.McpServer.exe",

@@ -50,10 +50,11 @@ $script:BootstrapText = @'
 
 This repo links the TE1700 TwinCAT CoAgent tools (agents, skills, MCP servers) to the coding agent started at the repo root. Toolkit and rules: `CoAgent/` and `docs/coagent/toolkit-overview.md`.
 
-- Syncing with the installed CoAgent tools is an explicit command: the `coagent-sync` skill. Never sync, update or import on your own.
-- Only exception: if `CoAgent/manifest.json` is missing or has no items AND `CoAgent/selection.json` does not contain `"firstRunPrompted": true`, ask the user ONCE whether to sync now, then run `pwsh CoAgent/Invoke-CoAgent.ps1 -Action MarkPrompted`. If they say yes, follow the `coagent-sync` skill. If they say no, do not ask again.
+- Syncing with the installed CoAgent tools is an explicit command that only the user can start by typing `/kit-sync` (the skill is hidden from the agent's Skill tool). Never sync, update or import on your own.
+- Host wiring is not stored in this repo: the folders of the coding agent (`.claude/`, `.github/`) are created on demand. If the skills `kit-sync` etc. are missing in the folder of the agent you are (`.claude/skills/` for Claude Code, `.github/skills/` for GitHub Copilot), run `pwsh CoAgent/Invoke-CoAgent.ps1 -Action Bootstrap -AgentHost claude` (or `copilot`). It links only the toolkit's own skills and imports no CoAgent content. Then ask the user to restart the session.
+- Only exception: if `CoAgent/manifest.json` is missing or has no items AND `CoAgent/selection.json` does not contain `"firstRunPrompted": true`, ask the user ONCE whether to sync now, then run `pwsh CoAgent/Invoke-CoAgent.ps1 -Action MarkPrompted`. If they say yes, tell them to type `/kit-sync`, or read `CoAgent/skills/kit-sync/SKILL.md` and follow its steps (do not try to invoke it with the Skill tool). If they say no, do not ask again.
 - Treat files under `CoAgent/originals/` as read-only vendor copies; change toolkit code instead.
-- Two more explicit commands (never run them on your own): the `coagent-revert` skill restores the toolkit tooling (or, with `-Full`, the whole repo) to the git tag `toolkit-baseline`; the `coagent-import-project` skill copies the project-specific files of an existing project into this repo. Both preview first and need the user's confirmation before applying.
+- Three more explicit commands (never run them on your own): the `kit-reset` skill removes everything a sync produced and returns the toolkit to the empty, never synced state (the tooling stays); the `kit-revert` skill restores the toolkit tooling (or, with `-Full`, the whole repo) to the point in the git timeline the user marked as baseline with a git tag (default `toolkit-baseline`); the `kit-import-project` skill copies the project-specific files of an existing project into this repo. All three preview first and need the user's confirmation before applying.
 '@
 
 # Toolkit-authored (NOT part of the CoAgent original). Adapts the orchestrator text to a host agent that has its own tools.
@@ -72,7 +73,7 @@ The orchestrator text above was written for CoAgent, where the orchestrator has 
 function Invoke-Link([ValidateSet('claude', 'copilot', 'generic')][string]$AgentHost, [switch]$Force, [switch]$WhatIf) {
     $man = Get-Manifest; $links = Get-Links; $out = @()
     $imported = @($man.items.Keys | ForEach-Object { $man.items[$_] + @{ id = $_ } })
-    $skillSrc = Join-Path $script:ToolkitRoot 'skills\coagent-sync\SKILL.md'
+    $skillSrc = Join-Path $script:ToolkitRoot 'skills\kit-sync\SKILL.md'
 
     # Toolkit's own explicit-sync skill (always)
     $skillDirs = @{ claude = '.claude\skills'; copilot = '.github\skills'; generic = '' }
@@ -134,9 +135,9 @@ function Invoke-Link([ValidateSet('claude', 'copilot', 'generic')][string]$Agent
         if ($d.status -notlike 'verified*' -and $d.status -ne 'vendor-config') { $script:Warnings.Add("MCP '$($d.name)': launch command is unverified - $($d.note)") }
     }
     if ($servers.Count) {
-        $rel = if ($AgentHost -eq 'copilot') { '.vscode\mcp.json' } else { '.mcp.json' }
-        $key = if ($AgentHost -eq 'copilot') { 'servers' } else { 'mcpServers' }
-        if ($AgentHost -eq 'copilot') { $script:Warnings.Add('Copilot: MCP config written to .vscode\mcp.json (shape from registration.json "copilot"/"vscode"). Verify where your Copilot CLI version reads MCP config in current docs.') }
+        # Copilot CLI and Claude Code both read workspace .mcp.json with 'mcpServers'; Copilot CLI ignores .vscode\mcp.json
+        $rel = '.mcp.json'
+        $key = 'mcpServers'
         if ($AgentHost -ne 'generic') {
             $abs = Join-Path $script:RepoRoot $rel
             $cur = if (Test-Path $abs) { Read-Json $abs } else { @{} }
@@ -161,14 +162,15 @@ function Invoke-Link([ValidateSet('claude', 'copilot', 'generic')][string]$Agent
     foreach ($w in $script:Warnings) { "WARNING: $w" }
 }
 
-function Invoke-Bootstrap([switch]$WhatIf) {
-    # Links only the toolkit's own assets (sync skill + bootstrap rules). No CoAgent content is imported.
+function Invoke-Bootstrap([ValidateSet('claude', 'copilot', 'generic', 'none')][string]$AgentHost = 'claude', [switch]$WhatIf) {
+    # Links only the toolkit's own assets for ONE host (its skills) plus the root rules. No CoAgent content is imported.
+    # 'generic' and 'none' write no host folders (.claude / .github); the host recreates them by running this action.
     $links = Get-Links; $out = @()
-    $skillSrc = Join-Path $script:ToolkitRoot 'skills\coagent-sync\SKILL.md'
-    foreach ($sd in Get-ChildItem (Join-Path $script:ToolkitRoot 'skills') -Directory) {
-        $out += Copy-Linked (Join-Path $sd.FullName 'SKILL.md') ".claude\skills\$($sd.Name)\SKILL.md" $links -WhatIf:$WhatIf
-        $out += Copy-Linked (Join-Path $sd.FullName 'SKILL.md') ".github\skills\$($sd.Name)\SKILL.md" $links -WhatIf:$WhatIf
-    }
+    $skillSrc = Join-Path $script:ToolkitRoot 'skills\kit-sync\SKILL.md'
+    $skillRoot = @{ claude = '.claude\skills'; copilot = '.github\skills' }[$AgentHost]
+    if ($skillRoot) { foreach ($sd in Get-ChildItem (Join-Path $script:ToolkitRoot 'skills') -Directory) {
+        $out += Copy-Linked (Join-Path $sd.FullName 'SKILL.md') "$skillRoot\$($sd.Name)\SKILL.md" $links -WhatIf:$WhatIf
+    } }
     $out += Set-ManagedBlock 'AGENTS.md' $script:BootstrapText $links -WhatIf:$WhatIf
     $out += Write-Linked 'CLAUDE.md' "@AGENTS.md`n" $links -WhatIf:$WhatIf
     if (-not $WhatIf) { Write-Json $links (& $script:LinksFile) }

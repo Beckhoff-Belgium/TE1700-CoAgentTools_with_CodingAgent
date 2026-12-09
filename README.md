@@ -18,9 +18,29 @@ Template repository for TwinCAT 3 projects with the Beckhoff TE1700 CoAgent codi
 
 ## Using the coding agent
 
-1. Open the solution in XAE, then start the coding agent in a terminal at the repo root (`AGENTS.md`, `CLAUDE.md` and `.mcp.json` are already there).
-2. To link the installed CoAgent tools, ask the agent to run the `coagent-sync` skill. See `docs\coagent\workflow.md`.
+**Prerequisite: Beckhoff TE1700 CoAgent must be installed on this machine.** The toolkit only links the agents, skills and MCP servers of that installation into this repo; without it there is nothing to sync.
+
+**Prerequisite: command-line Git must be installed on this machine** (`git` available in your `PATH`). It is assumed to be present to make full use of the kit: `/kit-revert` (with its baseline tag) and `/kit-import-project` call it. Check with `git --version`.
+
+1. Open the solution in XAE, then start the coding agent (Claude Code or GitHub Copilot) in a terminal at the repo root. Only `AGENTS.md` and `CLAUDE.md` are in the template; the agent-specific folders (`.claude\`, `.github\`) and `.mcp.json` are created on demand.
+2. **Set up the agent wiring once.** The skills below only exist after the toolkit's own skills are linked for your agent. `AGENTS.md` tells the agent to do this itself when they are missing; you can also run it yourself: `pwsh CoAgent\Invoke-CoAgent.ps1 -Action Bootstrap -AgentHost claude` (or `copilot`). It imports nothing. Restart the agent session afterwards.
+3. **Sync the kit by typing `/kit-sync` yourself in the agent prompt.** The agent cannot start these skills on its own (they are explicit user commands), so asking it to "run the skill" does not work. Restart the agent session afterwards. See `docs\coagent\workflow.md`.
+
+### Skills of the kit
+
+All four are explicit commands: you type them, the agent never runs them on its own. The ones that delete things preview first and change nothing until you confirm.
+
+| Skill | What it does | Needs git | Details |
+|---|---|---|---|
+| `/kit-sync` | Finds the CoAgent tools installed on this machine (agents, skills, MCP servers), shows found / missing / changed, lets you choose, then imports and links them for your agent. MCP servers are discovered on the machine it runs on, never stored in the template. | no | `docs\coagent\workflow.md` |
+| `/kit-reset` | Empties the kit of everything a sync produced: imported originals, generated agents, skills and MCP config (also the toolkit's own skills in `.claude\` and `.github\`), manifest and selection. Keeps the tooling, `AGENTS.md`, `CLAUDE.md` and your project files. The agent recreates its wiring afterwards (step 2). | no | `docs\coagent\revert-and-import.md` |
+| `/kit-revert` | Goes back to a point in the git timeline that you set yourself as the baseline (a git tag, default `toolkit-baseline`). Default mode restores only the toolkit tooling; `-Full` resets the whole repo to that point and deletes everything added since, project files included (make a backup first). | yes, plus the tag | `docs\coagent\revert-and-import.md` |
+| `/kit-import-project` | Copies the project-specific files of an existing TwinCAT project (`-From <folder>`) into this repo, never agent files. | yes (to read the source folder's file list) | `docs\coagent\revert-and-import.md` |
+
+Use `/kit-reset` to empty the kit of synced content (for example before committing the template or handing it on); use `/kit-revert` to return to a commit you marked yourself.
 
 ## Git
+
+Command-line Git is assumed to be installed on the system to make full use of the kit (see the prerequisites above). Without it, `/kit-revert` and `/kit-import-project` cannot work; the other skills do not call it.
 
 The root `.gitignore` decides whether the agent configuration (`CoAgent\`, `docs\coagent\` and the root entry files) is stored in the repository; TwinCAT files in `Source\` follow `Source\.gitignore`.

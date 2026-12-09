@@ -13,7 +13,7 @@ Link changes wiring only; agent and skill bodies are copied unchanged.
 | root | `AGENTS.md` managed block; `CLAUDE.md` containing `@AGENTS.md` |
 
 ## GitHub Copilot CLI (`-AgentHost copilot`)
-Agents go to `.github/agents/coagent-<slug>.agent.md` (name, description, body; **no `tools` key**, so Copilot tool names are not guessed), skills to `.github/skills/<name>/SKILL.md`, HMI vendor renderings (`copilot`) copied verbatim. MCP servers are written to `.vscode/mcp.json` (`servers` shape from the HMI `registration.json`). You may want to verify in the current Copilot CLI documentation where it reads MCP configuration and custom agents from.
+Agents go to `.github/agents/coagent-<slug>.agent.md` (name, description, body; **no `tools` key**, so Copilot tool names are not guessed), skills to `.github/skills/<name>/SKILL.md`, HMI vendor renderings (`copilot`) copied verbatim. MCP servers are written to the workspace `.mcp.json` (`mcpServers` key), which the Copilot CLI reads; it ignores `.vscode/mcp.json`.
 
 ## Generic (`-AgentHost generic`)
 Only the `AGENTS.md` managed block: orchestrator text plus an index of imported assets pointing at `CoAgent/originals/`. Use it for agents that read `AGENTS.md`.
