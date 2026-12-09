@@ -15,6 +15,7 @@ Template repository for TwinCAT 3 projects with the Beckhoff TE1700 CoAgent codi
 1. Create a new repository from this template and rename it.
 2. Put the TwinCAT solution in `Source\` and update this README.
 3. Adjust the LICENSE copyright holder.
+4. Run `pwsh CoAgent\Invoke-CoAgent.ps1 -Action Bootstrap -AgentHost copilot` (or `claude`) once at the repo root so the kit skills (`/kit-sync` etc.) are imported for your agent, then restart the agent session. See "Using the coding agent".
 
 ## Using the coding agent
 
