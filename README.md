@@ -2,6 +2,8 @@
 
 Template repository for TwinCAT 3 projects with the Beckhoff TE1700 CoAgent coding-agent toolkit.
 
+**New to coding agents? Start here:** read [`doc\introduction-to-coding-agents.md`](doc/introduction-to-coding-agents.md) first to get up to speed with the ideas.
+
 ## Contents
 
 | Folder | Purpose |
