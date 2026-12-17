@@ -13,7 +13,7 @@ Teams often already use one general coding agent (for example GitHub Copilot or 
 
 ### The key fact
 The CoAgent has an open architecture. Its agents, skills and MCP servers are plain files and programs installed with TwinCAT. They are not locked inside a closed box.
-That means other agents can use them too.
+That means other agents can use them too. This template repository helps you set up an initial environment for your coding agent.
 [`More Info`](docs/introduction-to-coding-agents.md#13-why-this-template-repository-exists)
 
 ## Contents
