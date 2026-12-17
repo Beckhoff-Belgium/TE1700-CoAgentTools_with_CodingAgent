@@ -1,4 +1,4 @@
-# TwinCAT project template
+# TwinCAT project template (agent kit) 
 
 Template repository for TwinCAT 3 projects with the Beckhoff TE1700 CoAgent coding-agent toolkit.
 
@@ -26,11 +26,12 @@ That means other agents can use them too. This template repository helps you set
 
 ## Using this template
 
-1. Create a new repository from this template and rename it.
-2. Put the TwinCAT solution in `Source\` and update this README.
-3. Adjust the LICENSE copyright holder.
-4. Run `pwsh CoAgent\Invoke-CoAgent.ps1 -Action Bootstrap -AgentHost copilot` (or `claude`) once at the **repo root** so the kit skills (`/kit-sync` etc.) are imported for your agent, then restart the agent session. See "Using the coding agent".
-5. When using TwinCAT XAE shell, the simplest interface to your environment is by opening a console prompt and start CoPilot, Claude Code, Codex... at the **repo root**.
+1. Make sure TwinCAT CoAgent and possibly any optionally required MCP server is installed, as a start no extra MCPs are needed 
+2. Create a new repository from this template and rename it.
+3. Put the TwinCAT solution in `Source\` and update this README.
+4. Adjust the LICENSE copyright holder.
+5. Run `pwsh CoAgent\Invoke-CoAgent.ps1 -Action Bootstrap -AgentHost copilot` (or `claude`) once at the **repo root** so the kit skills (`/kit-sync` etc.) are imported for your agent, then restart the agent session. See "Using the coding agent".
+6. When using TwinCAT XAE shell, the simplest interface to your environment is by opening a console prompt and start CoPilot, Claude Code, Codex... at the **repo root**.
 
 Extra hints:
   * update powershell to powershell 7 if it is not already installed, you might need to restart your pc
@@ -38,7 +39,7 @@ Extra hints:
   * the console itself works best when the visual studio environment is set to dark mode
   * there is a glitch inside Visual Studion that scrambles the console text once you start the agent. Just resize the console windows a little and it will be ok
 
-## Using the coding agent
+## Using the agent kit
 
 **Prerequisite: Beckhoff TE1700 CoAgent must be installed on this machine.** The toolkit only links the agents, skills and MCP servers of that installation into this repo; without it there is nothing to sync.
 
