@@ -4,6 +4,18 @@ Template repository for TwinCAT 3 projects with the Beckhoff TE1700 CoAgent codi
 
 **New to coding agents? Start here:** read [`docs\introduction-to-coding-agents.md`](docs/introduction-to-coding-agents.md) first to get up to speed with the ideas.
 
+## Why this template repository exists? 
+
+### The problem
+Teams often already use one general coding agent (for example GitHub Copilot or Claude Code). They then have two unattractive choices:
+* Use only the general agent: it lacks TwinCAT knowledge and TwinCAT tools, so results are weaker.
+* Use only the CoAgent: it is inside TwinCAT, but you lose your usual agent, workflow and tooling.
+
+### The key fact
+The CoAgent has an open architecture. Its agents, skills and MCP servers are plain files and programs installed with TwinCAT. They are not locked inside a closed box.
+That means other agents can use them too.
+[`More Info`](docs/introduction-to-coding-agents.md#13-why-this-template-repository-exists)
+
 ## Contents
 
 | Folder | Purpose |
