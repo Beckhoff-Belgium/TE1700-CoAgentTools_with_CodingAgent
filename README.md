@@ -29,7 +29,11 @@ That means other agents can use them too. This template repository helps you set
 1. Create a new repository from this template and rename it.
 2. Put the TwinCAT solution in `Source\` and update this README.
 3. Adjust the LICENSE copyright holder.
-4. Run `pwsh CoAgent\Invoke-CoAgent.ps1 -Action Bootstrap -AgentHost copilot` (or `claude`) once at the repo root so the kit skills (`/kit-sync` etc.) are imported for your agent, then restart the agent session. See "Using the coding agent".
+4. Run `pwsh CoAgent\Invoke-CoAgent.ps1 -Action Bootstrap -AgentHost copilot` (or `claude`) once at the **repo root** so the kit skills (`/kit-sync` etc.) are imported for your agent, then restart the agent session. See "Using the coding agent".
+5. When using TwinCAT XAE shell, the simplest interface to your environment is by opening a console prompt and start CoPilot, Claude Code, Codex... at the **repo root**. Extra hints:
+* update powershell to powershell 7 if it is not already installed
+* you will need to install a CLI version of CoPilot, Claude Code, Codex... so you can start it in the console
+* the console itself works best in dark mode, there is a small glitch inside Visual Studion that scrambles the console text once you start the agent. Just resize the console windows a little and it will be ok
 
 ## Using the coding agent
 
