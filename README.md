@@ -33,9 +33,10 @@ That means other agents can use them too. This template repository helps you set
 5. When using TwinCAT XAE shell, the simplest interface to your environment is by opening a console prompt and start CoPilot, Claude Code, Codex... at the **repo root**.
 
 Extra hints:
-  * update powershell to powershell 7 if it is not already installed
-  * you will need to install a CLI version of CoPilot, Claude Code, Codex... so you can start it in the console
-  * the console itself works best in dark mode, there is a small glitch inside Visual Studion that scrambles the console text once you start the agent. Just resize the console windows a little and it will be ok
+  * update powershell to powershell 7 if it is not already installed, you might need to restart your pc
+  * you will need to install a CLI version of CoPilot, Claude Code, Codex... so you can start it in the console, you might need to restart your pc
+  * the console itself works best when the visual studio environment is set to dark mode
+  * there is a glitch inside Visual Studion that scrambles the console text once you start the agent. Just resize the console windows a little and it will be ok
 
 ## Using the coding agent
 
