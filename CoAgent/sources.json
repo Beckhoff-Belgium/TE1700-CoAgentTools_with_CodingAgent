@@ -8,13 +8,13 @@
   "guidanceExclude": ["BA-CoAgent-Coding", "plc", "InfosysDocs", "index", "logs", "databases"],
   "guidanceExcludeNote": "plc\\*\\agents.md are byte-identical to python\\data\\agents\\plc\\*.md (checked by hash); BA-CoAgent-Coding is unrelated to this project (user decision).",
   "defaultOff": [],
-  "defaultOffNote": "Items matching these names are listed but preselected as import=false (matched against item name and dest). Currently empty: all found items, including MTP-MCP-Server and the hmi MCP server, are preselected as imported.",
+  "defaultOffNote": "Items matching these names are listed but preselected as import=false (matched against item name and dest). Currently empty: everything found on this machine is preselected as imported. MCP servers that are not installed are not listed at all.",
   "baselineTag": "toolkit-baseline",
-  "toolkitPaths": ["CoAgent/lib", "CoAgent/Invoke-CoAgent.ps1", "CoAgent/Revert-CoAgent.ps1", "CoAgent/sources.json", "CoAgent/toolcatalog.json", "CoAgent/skills", "docs/coagent"],
-  "importExclude": [".git/*", ".claude/*", "*/.claude/*", ".github/agents/*", ".github/skills/*", ".github/prompts/*", ".github/instructions/*", ".github/copilot-instructions.md", ".mcp.json", ".vscode/mcp.json", "AGENTS.md", "CLAUDE.md", "GEMINI.md", ".copilot/*", ".cursor/*", ".coagent/*", "*/.coagent/*", "CoAgent/*", "docs/coagent/*", ".vs/*", "*/.vs/*"],
+  "toolkitPaths": ["CoAgent/lib", "CoAgent/Invoke-CoAgent.ps1", "CoAgent/Revert-CoAgent.ps1", "CoAgent/sources.json", "CoAgent/toolcatalog.json", "CoAgent/skills", "CoAgent/docs"],
+  "importExclude": [".git/*", ".claude/*", "*/.claude/*", ".github/agents/*", ".github/skills/*", ".github/prompts/*", ".github/instructions/*", ".github/copilot-instructions.md", ".mcp.json", ".vscode/mcp.json", "AGENTS.md", "CLAUDE.md", "GEMINI.md", ".copilot/*", ".cursor/*", ".coagent/*", "*/.coagent/*", "CoAgent/*", ".vs/*", "*/.vs/*"],
   "importNoise": ["*/_Libraries/*", "*/_CompileInfo/*", "*.tmc", "*.tmcRefac", "*LineIDs.dbg", "*debug.log", "*.bak", "*.suo", "*.user"],
   "importNoiseNote": "importNoise only applies when the source is not a git repo; for a git repo the source's own .gitignore decides.",
-  "importProtected": [".gitignore", ".gitattributes", "Source/.gitignore", "CoAgent/*", "docs/coagent/*", "AGENTS.md", "CLAUDE.md", ".claude/*", ".mcp.json"],
+  "importProtected": [".gitignore", ".gitattributes", "Source/.gitignore", "CoAgent/*", "AGENTS.md", "CLAUDE.md", ".claude/*", ".mcp.json"],
   "referenceClaudeAgents": "%USERPROFILE%\\.claude\\agents",
   "referenceClaudeSkills": "%USERPROFILE%\\.claude\\skills",
   "mcpServers": {
@@ -53,8 +53,8 @@
         "TC_RAG_SERVER_PATH": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\3.1\\Components\\CoAgentAddons\\TcRagServer\\tc-rag-server\\tc_rag_server",
         "TC_RAG_SERVER_PD_PATH": "%ProgramData%\\Beckhoff\\TwinCAT\\Functions\\CoAgentAddons\\TcRagServer"
       },
-      "status": "connects-no-tools",
-      "note": "No vendor mcp.json exists; command, args and env come from postinstall\\mcp_register.ps1. Connects in Claude Code but exposed no tools in the last test (databases folder under ProgramData is empty; cause unconfirmed)."
+      "status": "unverified",
+      "note": "No vendor mcp.json exists; command, args and env come from postinstall\\mcp_register.ps1."
     },
     "TcTestClientMCPServer": {
       "detect": "%ProgramFiles(x86)%\\Beckhoff\\TwinCAT\\Functions\\TF1140-TestFramework\\McpServer\\TcTestClientMcpServer.exe",

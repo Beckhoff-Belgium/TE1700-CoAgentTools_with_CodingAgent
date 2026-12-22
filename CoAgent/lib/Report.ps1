@@ -24,8 +24,7 @@ function Get-Versions {
 function Invoke-Report {
     $items = @(Find-CoAgentItems); $man = Get-Manifest
     $real = @($items | Where-Object kind -ne 'ref'); $refs = @($items | Where-Object kind -eq 'ref')
-    $found = $real | Where-Object { $_.kind -ne 'mcp-server' -or $_.extra.found }
-    $absent = $real | Where-Object { $_.kind -eq 'mcp-server' -and -not $_.extra.found }
+    $found = $real
     $sel = Get-Selection
     $deselected = @($found | Where-Object { $sel.items.ContainsKey($_.id) -and -not $sel.items[$_.id].import -and -not $man.items.ContainsKey($_.id) })
     $missing = @($found | Where-Object { -not $man.items.ContainsKey($_.id) -and ($deselected -notcontains $_) })
@@ -42,7 +41,6 @@ function Invoke-Report {
         $out.Add("`n### $($g.Name) ($($g.Count))")
         foreach ($i in $g.Group) { $out.Add("- ``$($i.name)`` -> originals\$($i.dest)" + $(if ($i.kind -eq 'mcp-server') { " [$($i.extra.status)]" })) }
     }
-    if ($absent) { $out.Add("`n### MCP servers configured but not found on disk"); $absent | ForEach-Object { $out.Add("- $($_.name)") } }
 
     $out.Add("`n## 2. Missing in this repo ($($missing.Count))")
     if (-not $missing) { $out.Add('- none') } else { $missing | ForEach-Object { $out.Add("- [$($_.kind)] $($_.name)") } }

@@ -5,7 +5,7 @@
   Self-contained on purpose: it does not load anything from CoAgent\lib, so it still runs when the tooling
   was damaged during testing. Without -Yes it only previews. Needs git.
   Manual fallback if even this file is damaged:
-    git checkout toolkit-baseline -- CoAgent docs/coagent
+    git checkout toolkit-baseline -- CoAgent
 #>
 [CmdletBinding()]
 param([switch]$Full, [switch]$Yes)
@@ -14,7 +14,7 @@ $root = Split-Path $PSScriptRoot -Parent
 
 # Settings come from sources.json; built-in defaults are used if it is missing or broken.
 $tag = 'toolkit-baseline'
-$paths = @('CoAgent/lib', 'CoAgent/Invoke-CoAgent.ps1', 'CoAgent/Revert-CoAgent.ps1', 'CoAgent/sources.json', 'CoAgent/toolcatalog.json', 'CoAgent/skills', 'docs/coagent')
+$paths = @('CoAgent/lib', 'CoAgent/Invoke-CoAgent.ps1', 'CoAgent/Revert-CoAgent.ps1', 'CoAgent/sources.json', 'CoAgent/toolcatalog.json', 'CoAgent/skills', 'CoAgent/docs')
 try {
     $cfg = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'sources.json') -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
     if ($cfg.baselineTag) { $tag = $cfg.baselineTag }

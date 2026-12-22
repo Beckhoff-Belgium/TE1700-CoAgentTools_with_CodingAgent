@@ -19,7 +19,7 @@ CoAgent/
   selection.json         your import choices + firstRunPrompted flag (created by Select)
   reports/discovery.md   latest report (created by Report)
   generated/links.json   files the Link step wrote, so it never overwrites foreign files
-docs/coagent/            CoAgent toolkit documentation (all docs live under docs/, except the root README.md)
+CoAgent/docs/            CoAgent toolkit documentation (the only docs of this repo besides the root README.md)
 AGENTS.md / CLAUDE.md    root instructions (managed block between coagent:begin/end markers)
 Source/                  TwinCAT projects, never touched by the toolkit
 ```

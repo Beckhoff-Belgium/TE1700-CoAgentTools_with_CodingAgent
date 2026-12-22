@@ -55,6 +55,8 @@ function Find-CoAgentItems {
     foreach ($name in $s.mcpServers.Keys) {
         $d = $s.mcpServers[$name]
         $found = Test-Path (Expand-Env $d.detect)
+        # Not installed on this machine: not offered at all (the kit adapts to what is installed here)
+        if (-not $found) { continue }
         $def = [ordered]@{ name = $name; command = $d.command; args = $d.args; detect = $d.detect; status = $d.status; note = $d.note }
         if ($d.env) { $def['env'] = $d.env }
         # Prefer the vendor's own mcp.json (launch command, args, env, cwd) over the fallback in sources.json
@@ -99,6 +101,7 @@ function Find-CoAgentItems {
                     $cmd = [string]$e['command']
                     $isPath = $cmd -match '[\\/]'
                     $fnd = if ($isPath) { Test-Path -LiteralPath $cmd } else { [bool](Get-Command $cmd -ErrorAction SilentlyContinue) }
+                    if (-not $fnd) { continue }
                     $def = [ordered]@{ name = $nm; command = $cmd; args = $(if ($e['args']) { @($e['args']) } else { @() }); detect = $(if ($isPath) { $cmd } else { '' })
                         status = 'vendor-config'; note = "Auto-discovered from vendor mcp.json ($rel, key '$key'); not yet tested here."; source = "vendor mcp.json ($key)" }
                     if ($e['env'] -and $e['env'].Count) { $def['env'] = $e['env'] }

@@ -48,7 +48,7 @@ function Get-AgentDescription($fm) {
 $script:BootstrapText = @'
 ## TwinCAT CoAgent toolkit
 
-This repo links the TE1700 TwinCAT CoAgent tools (agents, skills, MCP servers) to the coding agent started at the repo root. Toolkit and rules: `CoAgent/` and `docs/coagent/toolkit-overview.md`.
+This repo links the TE1700 TwinCAT CoAgent tools (agents, skills, MCP servers) to the coding agent started at the repo root. Toolkit and rules: `CoAgent/` and `CoAgent/docs/toolkit-overview.md`.
 
 - Syncing with the installed CoAgent tools is an explicit command that only the user can start by typing `/kit-sync` (the skill is hidden from the agent's Skill tool). Never sync, update or import on your own.
 - Host wiring is not stored in this repo: the folders of the coding agent (`.claude/`, `.github/`) are created on demand. If the skills `kit-sync` etc. are missing in the folder of the agent you are (`.claude/skills/` for Claude Code, `.github/skills/` for GitHub Copilot), run `pwsh CoAgent/Invoke-CoAgent.ps1 -Action Bootstrap -AgentHost claude` (or `copilot`). It links only the toolkit's own skills and imports no CoAgent content. Then ask the user to restart the session.
@@ -66,8 +66,7 @@ The orchestrator text above was written for CoAgent, where the orchestrator has 
 - For anything the CoAgent agents or MCP tools cover, use them instead of your own tools or your memory: the TwinCAT project and PLC code through the `coagent-plc-*` agents and the `TcCoAgentWorkbench` MCP tools, Beckhoff library and product facts through `coagent-plc-docs-researcher-agent` (the "documentation agent" above; it uses the `infosys-search` MCP server), HMI work through the `tchmi*` agents.
 - Use your own tools for everything CoAgent does not cover, and for work that is not TwinCAT specific (for example scripts and repo maintenance).
 - Do not edit TwinCAT project files directly with your own file tools when a CoAgent tool can make the change.
-- The delegation rules above (one delegate per domain, never two writers on the same project, put everything the delegate needs into the task, check the report) still apply.
-- The `tc-rag-server` MCP server is described by the imported `coagent-twincat-rag-server` agent (a retrieval helper for the PLC agent). It may expose no tools on this machine; do not rely on it unless its tools are actually listed.
+- The delegation rules above (one delegate per domain, never two writers on the same project, put everything the delegate needs into the task, check the report) still apply.
 '@
 
 function Invoke-Link([ValidateSet('claude', 'copilot', 'generic')][string]$AgentHost, [switch]$Force, [switch]$WhatIf) {

@@ -3,6 +3,7 @@
 .SYNOPSIS  Agent-agnostic toolkit that finds the installed TE1700 TwinCAT CoAgent assets and links them to a host coding agent.
 .DESCRIPTION
   Actions (run in this order; nothing is copied before you approve the selection):
+    Install      copy the toolkit from a clone of the kit repo into another repo (-Target, default current folder); adds a 0BSD LICENSE and a README.md only when missing, then runs Bootstrap there
     Bootstrap    link only the toolkit's own skills for the chosen -AgentHost + root rules (no CoAgent content)
     Discover     read-only scan; prints the found list
     Report       Found / Missing in repo / Changed (+diff) -> reports\discovery.md
@@ -18,9 +19,10 @@
 #>
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][ValidateSet('Bootstrap', 'Discover', 'Report', 'Select', 'Import', 'Link', 'Status', 'MarkPrompted', 'Revert', 'Reset', 'ImportProject')][string]$Action,
+    [Parameter(Mandatory)][ValidateSet('Install', 'Bootstrap', 'Discover', 'Report', 'Select', 'Import', 'Link', 'Status', 'MarkPrompted', 'Revert', 'Reset', 'ImportProject')][string]$Action,
     [ValidateSet('claude', 'copilot', 'generic')][string]$AgentHost = 'claude',
     [string]$From,
+    [string]$Target,
     [switch]$Full,
     [switch]$Yes,
     [switch]$Force,
@@ -30,9 +32,10 @@ $ErrorActionPreference = 'Stop'
 $script:ToolkitRoot = $PSScriptRoot
 # Revert must work even when lib\ is damaged, so it is handled before anything is loaded.
 if ($Action -eq 'Revert') { & (Join-Path $PSScriptRoot 'Revert-CoAgent.ps1') -Full:$Full -Yes:$Yes; return }
-foreach ($f in 'Common', 'Discover', 'ToolMap', 'Report', 'Import', 'Link', 'Reset', 'ImportProject') { . (Join-Path $PSScriptRoot "lib\$f.ps1") }
+foreach ($f in 'Common', 'Discover', 'ToolMap', 'Report', 'Import', 'Link', 'Reset', 'ImportProject', 'Install') { . (Join-Path $PSScriptRoot "lib\$f.ps1") }
 
 switch ($Action) {
+    'Install' { Invoke-Install -Target $Target -AgentHost $AgentHost -WhatIf:$WhatIf }
     'Bootstrap' { Invoke-Bootstrap -AgentHost $AgentHost -WhatIf:$WhatIf }
     'Discover' { Find-CoAgentItems | Where-Object { $_.kind -ne 'ref' } | Sort-Object kind, name | Select-Object kind, name, @{n = 'found'; e = { if ($_.kind -eq 'mcp-server') { $_.extra.found } else { $true } } } | Format-Table -AutoSize }
     'Report' { Invoke-Report }

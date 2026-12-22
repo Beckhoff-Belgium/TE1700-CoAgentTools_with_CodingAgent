@@ -1,7 +1,7 @@
 <!-- coagent:begin -->
 ## TwinCAT CoAgent toolkit
 
-This repo links the TE1700 TwinCAT CoAgent tools (agents, skills, MCP servers) to the coding agent started at the repo root. Toolkit and rules: `CoAgent/` and `docs/coagent/toolkit-overview.md`.
+This repo links the TE1700 TwinCAT CoAgent tools (agents, skills, MCP servers) to the coding agent started at the repo root. Toolkit and rules: `CoAgent/` and `CoAgent/docs/toolkit-overview.md`.
 
 - Syncing with the installed CoAgent tools is an explicit command that only the user can start by typing `/kit-sync` (the skill is hidden from the agent's Skill tool). Never sync, update or import on your own.
 - Host wiring is not stored in this repo: the folders of the coding agent (`.claude/`, `.github/`) are created on demand. If the skills `kit-sync` etc. are missing in the folder of the agent you are (`.claude/skills/` for Claude Code, `.github/skills/` for GitHub Copilot), run `pwsh CoAgent/Invoke-CoAgent.ps1 -Action Bootstrap -AgentHost claude` (or `copilot`). It links only the toolkit's own skills and imports no CoAgent content. Then ask the user to restart the session.
