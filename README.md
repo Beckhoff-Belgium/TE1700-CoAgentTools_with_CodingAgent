@@ -22,9 +22,9 @@ Before you start, make sure TwinCAT CoAgent and any optionally required MCP serv
 
 1. Create a new, empty repo for your project and open a terminal at its root. With TwinCAT XAE Shell, the simplest interface to your environment is a console prompt at the **repo root**.
 2. Start your coding agent (Claude Code, GitHub Copilot, ...) there.
-3. Tell the agent to use this kit by pointing it to its online git path, for example: `Set up the TwinCAT CoAgent kit from https://github.com/Beckhoff-Belgium/TE1700-CoAgentTools_with_CodingAgent in this repo.` The agent clones the kit to a temporary folder and runs `pwsh <clone>\CoAgent\Invoke-CoAgent.ps1 -Action Install -Target <this repo> -AgentHost copilot` (or `claude`). Install copies only the toolkit (`CoAgent\`), never the kit's own `README.md`, `LICENSE`, `docs\` or `Source\`. It adds a 0BSD `LICENSE` only if the repo has none, and a `README.md` (what the import did and the next steps) only if the repo has none. It also links the kit skills for your agent.
+3. Tell the agent to use this kit by pointing it to its online git path, for example: `Set up the TwinCAT CoAgent kit from https://github.com/Beckhoff-Belgium/TE1700-CoAgentTools_with_CodingAgent in this repo.` The agent clones the kit to a temporary folder and runs `pwsh <clone>\CoAgent\Invoke-CoAgent.ps1 -Action Install -Target <this repo> -AgentHost copilot` (or `claude`). Install copies the toolkit (`CoAgent\`), never the kit's own `README.md` or `LICENSE`. If the repo has no code or docs folders yet, it also adds `Source\` (with its `.gitignore`) and `docs\`. It adds a 0BSD `LICENSE` only if the repo has none, and a `README.md` (what the import did, the repo structure and the next steps) only if the repo has none. It also links the kit skills for your agent.
 4. Restart the agent session and type `/kit-sync` yourself (see "Using the agent kit").
-5. Put your TwinCAT solution in `Source\`.
+5. Put your TwinCAT solution in `Source\` (or keep your existing layout).
 6. Replace `<copyright holder>` in the generated `LICENSE` (or use your own license) and describe your project in the `README.md`.
 
 Extra hints:
