@@ -24,7 +24,7 @@
 # cannot be installed by a TwinCAT function or cannot be downloaded from the Internet!
 *.compiled-library
 *.library
-!**/Compiled Library/*
+# (the exception for the "Compiled Library" folder is at the end of this file)
 
 *.compileinfo
 *.asm
@@ -519,3 +519,9 @@ FodyWeavers.xsd
 
 ### Custom: keep the release rule folder (the Visual Studio [Rr]elease/ pattern would ignore it) ###
 !rules/release/
+
+### Custom: keep libraries in "Compiled Library" and all its subfolders ###
+# Last in the file, so that folder rules above (Release/, x64/, bin/, ...) do not hide a library.
+!**/Compiled Library/**/
+!**/Compiled Library/**/*.library
+!**/Compiled Library/**/*.compiled-library
